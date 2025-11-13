@@ -25,7 +25,7 @@ public class Main {
         String TestBody = golden.fetch(TestUrl);
         HandleChargerData handler = new HandleChargerData();
         List<Charger> chargers = handler.parseChargerData(TestBody);
-        saveChargers(chargers);
+        handler.saveChargers(chargers);
 
     }
 }

@@ -1,20 +1,21 @@
 package eventpower;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Charger {
 
     // class attributes
     private String title;
     private String address;
     private String town;
-    private String city;
+    private String postcode;
     private String country;
 
     private String usageType;
     private String usageCost;
 
-    private String connectionType;
-    private String powerLevel;
-    private String powerKW;
+    private List<Connection> connections = new ArrayList<>();
 
     private float longitude;
     private float latitude;
@@ -38,8 +39,8 @@ public class Charger {
         this.town = town;
     }
 
-    public void setCity(String city) {
-        this.city = city;
+    public void setPostcode(String postcode) {
+        this.postcode = postcode;
     }
 
     public void setCountry(String country) {
@@ -54,16 +55,8 @@ public class Charger {
         this.usageCost = usageCost;
     }
 
-    public void setConnectionType(String connectionType) {
-        this.connectionType = connectionType;
-    }
-
-    public void setPowerLevel(String powerLevel) {
-        this.powerLevel = powerLevel;
-    }
-
-    public void setPowerKW(String powerKW) {
-        this.powerKW = powerKW;
+    public void setConnections(Connection connection) {
+        this.connections.add(connection);
     }
 
     public void setLocation(float longitude, float latitude) {
@@ -88,8 +81,8 @@ public class Charger {
         return town;
     }
 
-    public String getCity() {
-        return city;
+    public String getPostcode() {
+        return postcode;
     }
 
     public String getCountry() {
@@ -104,18 +97,11 @@ public class Charger {
         return usageCost;
     }
 
-    public String getConnectionType() {
-        return connectionType;
+    public List<Connection> getConnections() {
+        return connections;
     }
 
-    public String getPowerLevel() {
-        return powerLevel;
-    }
-
-    public String getPowerKW() {
-        return powerKW;
-    }
-
+    // pitäisiköhän olla yksi location get kummallekin?
     public float getLongitude() {
         return longitude;
     }

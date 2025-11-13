@@ -1,25 +1,28 @@
 package eventpower;
 
 public class Connection {
-    private int connectionTypeID;
-    private int levelID;
-    private float powerKW;
+    private String connectionType;
+    private String levelID;
+    private String powerKW;
 
+    // rakentaja
     public Connection(int connectionTypeID, int levelID, float powerKW) {
-        this.connectionTypeID = connectionTypeID;
+        //ID CONVERSION HERE
+        this.connectionType = connectionTypeID;
         this.levelID = levelID;
         this.powerKW = powerKW;
     }
 
     // getterit
-    public int getConnectionTypeID() { return connectionTypeID; }
-    public int getLevelID() { return levelID; }
-    public float getPowerKW() { return powerKW; }
+    public String getConnectionType() { return connectionType; }
+    public String getLevelID() { return levelID; }
+    public String getPowerKW() { return powerKW; }
 
+    /* 
     @Override
     public String toString() {
         return "ConnectionTypeID=" + connectionTypeID +
                ", LevelID=" + levelID +
                ", Power=" + powerKW + "kW";
-    }
+    } */
 }

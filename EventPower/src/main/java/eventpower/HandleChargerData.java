@@ -13,7 +13,7 @@ public class HandleChargerData {
     }
 
     // tallennetut latauspisteet
-    private List<Charger> savedChargers = new ArrayList<>();
+    public List<Charger> savedChargers = new ArrayList<>();
 
 
     public List<Charger> parseChargerData(String body) {
@@ -37,21 +37,20 @@ public class HandleChargerData {
                 // Käydään läpi AddressInfo
                 JSONObject address = obj.optJSONObject("AddressInfo");
                 if (address != null) {
-                    charger.title = address.optString("Title", "N/A");
-                    charger.address = address.optString("AddressLine1", "N/A");
-                    charger.town = address.optString("Town", "N/A");
-                    charger.postcode = address.optString("Postcode", "N/A");
+                    charger.setTitle(address.optString("Title", "N/A"));
+                    charger.setAddress(address.optString("AddressLine1", "N/A"));
+                    charger.setTown(address.optString("Town", "N/A"));
+                    charger.setPostcode(address.optString("Postcode", "N/A"));
                     // NEEDS ID CONVERSION
-                    charger.CountryID = address.optString("CountryID", "N/A"); 
-                    charger.latitude = (float) address.optDouble("Latitude", 0.0);
-                    charger.longitude = (float) address.optDouble("Longitude", 0.0);
-                    charger.distanceFromEvent = (float) address.optDouble("Distance", 0.0);
+                    charger.setCountry(address.optString("CountryID", "N/A")); 
+                    charger.setLocation((float) address.optDouble("Longitude", 0.0), (float) address.optDouble("Latitude", 0.0));
+                    charger.setDistanceFromEvent((float) address.optDouble("Distance", 0.0));
                 }
 
                 // usageType ja cost
                 // NEEDS ID CONVERSION
-                charger.usageTypeID = obj.optInt("UsageTypeID", 0);
-                charger.usageCost = obj.optString("UsageCost", "Unknown");
+                charger.setUsageType(obj.optInt("UsageTypeID", 0));
+                charger.setusageCost(obj.optString("UsageCost", "Unknown"));
 
 
                 // käydään läpi Connections
@@ -67,12 +66,8 @@ public class HandleChargerData {
                             conn.optInt("LevelID", 0),
                             (float) conn.optDouble("PowerKW", 0.0)
                         );
-                        /* 
-                         * tarvitaan charger luokkaan
-                         * Lista useista yhteyksistä
-                        private List<Connection> connections = new ArrayList<>();
-                        */
-                        charger.connections.add(c);
+                        charger.setConnections(c);
+                        //charger.connections.add(c);
                     }
                 }
                 chargerList.add(charger); // lisää paluu-listaan
@@ -85,7 +80,7 @@ public class HandleChargerData {
         return chargerList;
     }
 
-    // tallennus
+    // Chargerlistan tallennus luokkaan
     public void saveChargers(List<Charger> chargers) {
         savedChargers = chargers;
     }
