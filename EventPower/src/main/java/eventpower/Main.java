@@ -1,5 +1,7 @@
 package eventpower;
 
+import java.util.List;
+
 public class Main {
     static void main() {
         String url = "https://jsonplaceholder.typicode.com/todos/3";
@@ -22,9 +24,8 @@ public class Main {
             "&compact=false";
         String TestBody = golden.fetch(TestUrl);
         HandleChargerData handler = new HandleChargerData();
-        handler.parseChargerData(TestBody);
-
-        // List<Charger> chargers = handler.parseChargerData(TestBody);
+        List<Charger> chargers = handler.parseChargerData(TestBody);
+        saveChargers(chargers);
 
     }
 }

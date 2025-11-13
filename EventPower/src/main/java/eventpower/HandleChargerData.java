@@ -12,9 +12,12 @@ public class HandleChargerData {
 
     }
 
-    private List<Charger> chargers = new ArrayList<>();
+    // tallennetut latauspisteet
+    private List<Charger> savedChargers = new ArrayList<>();
+
 
     public List<Charger> parseChargerData(String body) {
+        // palautettava lista
         List<Charger> chargerList = new ArrayList<>();
 
         // Tarkista että body ei ole tyhjä
@@ -38,13 +41,15 @@ public class HandleChargerData {
                     charger.address = address.optString("AddressLine1", "N/A");
                     charger.town = address.optString("Town", "N/A");
                     charger.postcode = address.optString("Postcode", "N/A");
-                    charger.CountryID = address.optString("CountryID", "N/A");
+                    // NEEDS ID CONVERSION
+                    charger.CountryID = address.optString("CountryID", "N/A"); 
                     charger.latitude = (float) address.optDouble("Latitude", 0.0);
                     charger.longitude = (float) address.optDouble("Longitude", 0.0);
                     charger.distanceFromEvent = (float) address.optDouble("Distance", 0.0);
                 }
 
                 // usageType ja cost
+                // NEEDS ID CONVERSION
                 charger.usageTypeID = obj.optInt("UsageTypeID", 0);
                 charger.usageCost = obj.optString("UsageCost", "Unknown");
 
@@ -54,11 +59,19 @@ public class HandleChargerData {
                 if (connections != null) {
                     for (int j = 0; j < connections.length(); j++) {
                         JSONObject conn = connections.getJSONObject(j);
+                        // luodaan Connection objekti
                         Connection c = new Connection(
+                            // NEEDS ID CONVERSION
                             conn.optInt("ConnectionTypeID", 0),
+                            // NEEDS ID CONVERSION
                             conn.optInt("LevelID", 0),
                             (float) conn.optDouble("PowerKW", 0.0)
                         );
+                        /* 
+                         * tarvitaan charger luokkaan
+                         * Lista useista yhteyksistä
+                        private List<Connection> connections = new ArrayList<>();
+                        */
                         charger.connections.add(c);
                     }
                 }
@@ -73,8 +86,8 @@ public class HandleChargerData {
     }
 
     // tallennus
-    private void saveCharger(Charger data) {
-        this.chargers.add(data);
+    public void saveChargers(List<Charger> chargers) {
+        savedChargers = chargers;
     }
 
 }
