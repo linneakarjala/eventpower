@@ -51,7 +51,7 @@ public class Charger {
         this.usageType = usageType;
     }
 
-    public void setusageCost(String usageCost) {
+    public void setUsageCost(String usageCost) {
         this.usageCost = usageCost;
     }
 
