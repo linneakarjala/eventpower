@@ -1,5 +1,7 @@
 package eventpower;
 
+import eventpower.utils.FetchData;
+
 public class Main {
     static void main() {
         String url = "https://jsonplaceholder.typicode.com/todos/3";

@@ -1,4 +1,4 @@
-package eventpower;
+package eventpower.utils;
 
 import java.io.IOException;
 
