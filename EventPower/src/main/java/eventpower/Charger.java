@@ -101,7 +101,6 @@ public class Charger {
         return connections;
     }
 
-    // pitäisiköhän olla yksi location get kummallekin?
     public float getLongitude() {
         return longitude;
     }

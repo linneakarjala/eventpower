@@ -47,9 +47,19 @@ public class HandleChargerData {
                     charger.setDistanceFromEvent((float) address.optDouble("Distance", 0.0));
                 }
 
+                //debug print out
+                System.out.println("--------------------------------");
+                System.out.println("  Title: " + charger.getTitle());
+                System.out.println("  Address: " + charger.getAddress());
+                System.out.println("  Town: " + charger.getTown());
+                System.out.println("  Postcode: " + charger.getPostcode());
+                System.out.println("  CountryID: " + charger.getCountry());
+                System.out.println("  Location: (" + charger.getLongitude() + ", " + charger.getLatitude() + ")");
+                System.out.println("  UsageCost: " + obj.optString("UsageCost", "Unknown"));
+
                 // usageType ja cost
                 // NEEDS ID CONVERSION
-                charger.setUsageType(obj.optInt("UsageTypeID", 0));
+                //charger.setUsageType(obj.optInt("UsageTypeID", 0));
                 charger.setusageCost(obj.optString("UsageCost", "Unknown"));
 
 
@@ -64,10 +74,18 @@ public class HandleChargerData {
                             conn.optInt("ConnectionTypeID", 0),
                             // NEEDS ID CONVERSION
                             conn.optInt("LevelID", 0),
-                            (float) conn.optDouble("PowerKW", 0.0)
-                        );
+                            (float) conn.optDouble("PowerKW", 0.0),
+                            conn.optString("Quantity", "null")
+                            );
+
+                        //debug print out
+                        System.out.println("  -> Connection #" + (j+1));
+                        System.out.println("     TypeID: " + conn.optInt("ConnectionTypeID", 0));
+                        System.out.println("     LevelID: " + conn.optInt("LevelID", 0));
+                        System.out.println("     Power: " + (float) conn.optDouble("PowerKW", 0.0) + " kW");
+                        System.out.println("     Quantity: " + conn.optString("Quantity", "null"));
+
                         charger.setConnections(c);
-                        //charger.connections.add(c);
                     }
                 }
                 chargerList.add(charger); // lisää paluu-listaan
