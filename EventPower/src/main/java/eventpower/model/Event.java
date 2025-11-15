@@ -14,9 +14,6 @@ public class Event {
     private Float latitude;
     private Float longitude;
 
-    public Event() {
-    }
-
     public String getName() {
         return name;
     }
