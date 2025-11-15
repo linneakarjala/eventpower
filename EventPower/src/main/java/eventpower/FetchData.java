@@ -18,12 +18,12 @@ public class FetchData {
         try (CloseableHttpClient httpclient = HttpClients.createDefault()) {
             HttpGet request = new HttpGet(url);
 
-            // Lisää selaimen kaltainen User-Agent ja hyväksy JSON. Opencahermap vaatii tämän.
-            // palauttaa muuten {"status":"error","description":"API requests by robots are temporarily disabled."}
+            // add User-Agent like a browser and accept JSON. Openchargemap requires this.
+            // gives otherwise {"status":"error","description":"API requests by robots are temporarily disabled."}
             request.addHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) EventPower/1.0");
             request.addHeader("Accept", "application/json");
 
-            // Suorita pyyntö ja palauta vastauksen body
+            // Execute request and return response body
             return httpclient.execute(request, response -> {
                 String body = EntityUtils.toString(response.getEntity());
                 

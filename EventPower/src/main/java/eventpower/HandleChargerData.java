@@ -23,15 +23,15 @@ private HashMap<Integer, String> levelMap = new HashMap<>();
         fillLevelMap();
     }
 
-    // tallennetut latauspisteet
+    // Saved charger list
     public List<Charger> savedChargers = new ArrayList<>();
 
 
     public List<Charger> parseChargerData(String body) {
-        // palautettava lista
+        // to be returned list
         List<Charger> chargerList = new ArrayList<>();
 
-        // Tarkista että body ei ole tyhjä
+        // check for empty data
         if (body == null || body.isEmpty()) {
             System.out.println("Tyhjä JSON-data.");
             return chargerList;
@@ -42,10 +42,10 @@ private HashMap<Integer, String> levelMap = new HashMap<>();
             for (int i = 0; i < jsonArray.length(); i++) {
                 JSONObject obj = jsonArray.getJSONObject(i);
 
-                // luodaan uusi Charger objekti
+                // create new Charger object
                 Charger charger = new Charger();
 
-                // Käydään läpi AddressInfo
+                // go through AddressInfo
                 JSONObject address = obj.optJSONObject("AddressInfo");
                 if (address != null) {
                     charger.setTitle(address.optString("Title", "N/A"));
@@ -65,7 +65,7 @@ private HashMap<Integer, String> levelMap = new HashMap<>();
 
                     
 
-                //debug print out
+                // debug print out
                 System.out.println("--------------------------------");
                 System.out.println("  Title: " + charger.getTitle());
                 System.out.println("  Address: " + charger.getAddress());
@@ -76,12 +76,12 @@ private HashMap<Integer, String> levelMap = new HashMap<>();
                 System.out.println("  UsageCost: " + charger.getUsageCost());
                 System.out.println("  UsageType: " + charger.getUsageType());
 
-                // käydään läpi Connections
+                // go through Connections array
                 JSONArray connections = obj.optJSONArray("Connections");
                 if (connections != null) {
                     for (int j = 0; j < connections.length(); j++) {
                         JSONObject conn = connections.getJSONObject(j);
-                        // luodaan Connection objekti
+                        // create new Connection object
                         Connection c = new Connection(
                             // Get connection type based on given ID
                             connectionTypeMap.get(conn.optInt("ConnectionTypeID", 0)),
@@ -101,7 +101,7 @@ private HashMap<Integer, String> levelMap = new HashMap<>();
                         charger.setConnections(c);
                     }
                 }
-                chargerList.add(charger); // lisää paluu-listaan
+                chargerList.add(charger); // add charger to list
             }
         
     
@@ -111,7 +111,7 @@ private HashMap<Integer, String> levelMap = new HashMap<>();
         return chargerList;
     }
 
-    // Chargerlistan tallennus luokkaan
+    // save chargers to the class variable
     public void saveChargers(List<Charger> chargers) {
         savedChargers = chargers;
     }

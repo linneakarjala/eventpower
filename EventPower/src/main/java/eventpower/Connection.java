@@ -7,7 +7,7 @@ public class Connection {
     private float powerKW;
     private String quantity;
 
-    // rakentaja
+    // constructor
     public Connection(String connectionType, String level, float powerKW, String quantity) {
 
         this.connectionType = connectionType;
