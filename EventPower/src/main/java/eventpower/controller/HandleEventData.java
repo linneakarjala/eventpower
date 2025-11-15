@@ -136,11 +136,11 @@ public class HandleEventData {
     return eventList;
 }
 
-    public void saveEvent(Object event){
+    public void saveEvent(Event event){
         savedEvents.add(event);
     }
 
-    public void removeEvent(Object event){
+    public void removeEvent(Event event){
         savedEvents.remove(event);
     }
 }
