@@ -54,8 +54,8 @@ public class HandleEventData {
                 Event event = new Event();
                 
                 // Basic info
-                event.name = eventObj.optString("name", "N/A");
-                event.eventURL = eventObj.optString("url", "N/A");
+                event.setName(eventObj.optString("name", "N/A"));
+                event.setEventUrl(eventObj.optString("url", "N/A"));
                 
                 // Time info from dates.start
                 JSONObject dates = eventObj.optJSONObject("dates");
@@ -64,13 +64,12 @@ public class HandleEventData {
                     if (start != null) {
                         String localDate = start.optString("localDate", "");
                         String localTime = start.optString("localTime", "");
-                        event.time = localDate + (localTime.isEmpty() ? "" : " " + localTime);
+                        event.setTime(localDate + (localTime.isEmpty() ? "" : " " + localTime));
                     }
                 }
                 
                 // Description from info or pleaseNote
-                event.description = eventObj.optString("info", 
-                                eventObj.optString("pleaseNote", "N/A"));
+                event.setDescription(eventObj.optString("info", "N/A"));
                 
                 // Classifications (segment, genre)
                 JSONArray classifications = eventObj.optJSONArray("classifications");
@@ -79,12 +78,12 @@ public class HandleEventData {
                     
                     JSONObject segment = classification.optJSONObject("segment");
                     if (segment != null) {
-                        event.segment = segment.optString("name", "N/A");
+                        event.setSegment(segment.optString("name", "N/A"));
                     }
                     
                     JSONObject genre = classification.optJSONObject("genre");
                     if (genre != null) {
-                        event.genre = genre.optString("name", "N/A");
+                        event.setGenre(genre.optString("name", "N/A"));
                     }
                 }
                 
@@ -98,20 +97,20 @@ public class HandleEventData {
                         // City
                         JSONObject city = venue.optJSONObject("city");
                         if (city != null) {
-                            event.city = city.optString("name", "N/A");
+                            event.setCity(city.optString("name", "N/A"));
                         }
                         
                         // Country
                         JSONObject country = venue.optJSONObject("country");
                         if (country != null) {
-                            event.country = country.optString("name", "N/A");
+                            event.setCountry(country.optString("name", "N/A"));
                         }
                         
                         // Location (latitude, longitude)
                         JSONObject location = venue.optJSONObject("location");
                         if (location != null) {
-                            event.latitude = (float) location.optDouble("latitude", 0.0);
-                            event.longitude = (float) location.optDouble("longitude", 0.0);
+                            event.setLatitude((float) location.optDouble("latitude", 0.0));
+                            event.setLongitude((float) location.optDouble("longitude", 0.0));
                         }
                     }
                     
@@ -121,9 +120,7 @@ public class HandleEventData {
                         JSONObject attraction = attractions.getJSONObject(0);
                         JSONObject externalLinks = attraction.optJSONObject("externalLinks");
                         if (externalLinks != null) {
-                            event.externalLinks = externalLinks; // Store the whole object
-                            // Or extract specific links:
-                            // event.homepage = externalLinks.optJSONArray("homepage")...
+                            event.setExternalLinks(externalLinks.toString()); 
                         }
                     }
                 }
