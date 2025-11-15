@@ -1,19 +1,12 @@
 package eventpower.controller;
 
 import java.util.List;
-import java.util.Map;
 import java.util.ArrayList;
-import com.google.gson.Gson;
-import com.google.gson.JsonSyntaxException;
-import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONObject;
 import org.json.JSONArray;
 
 import eventpower.model.Event;
-
-import java.lang.reflect.Type;
-import java.sql.Connection;
 
 
 public class HandleEventData {
