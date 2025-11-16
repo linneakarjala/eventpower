@@ -50,7 +50,7 @@ public class ChargerCard extends VBox {
         usageTypeLabel.setFont(Font.font("System", FontWeight.NORMAL, 13));
         usageTypeLabel.setStyle("-fx-text-fill: #757575;");
 
-        Label distanceLabel = new Label(DistanceFromEvent.toString());
+        Label distanceLabel = new Label(DistanceFromEvent.toString() + " km");
         distanceLabel.setFont(Font.font("System", FontWeight.NORMAL, 13));
         distanceLabel.setStyle("-fx-text-fill: #757575;");
 
