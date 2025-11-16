@@ -78,16 +78,11 @@ public class MainView extends Application {
         FetchData fetcher = new FetchData();
         String eventData = fetcher.fetch(url);
 
-        // Parse events using the updated method
+        // Parse events
         HandleEventData handler = new HandleEventData();
         List<Event> events = handler.parseEventData(eventData);
 
         if (!events.isEmpty()) {
-            // Save events
-            for (Event event : events) {
-                handler.saveEvent(event);
-            }
-
             // Create cards for each event
             for (Event event : events) {
                 EventCard eventCard = createEventCard(event);

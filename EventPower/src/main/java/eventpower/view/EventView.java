@@ -13,15 +13,26 @@ import eventpower.model.Event;
 
 public class EventView extends Application {
     private ViewCallback onBackButton = null;
+    private ViewCallback onSearchChargers = null;
     private Event event;
 
     public void setOnBackButton(ViewCallback callback) {
         this.onBackButton = callback;
     }
 
+    public void setOnSearchChargers(ViewCallback callback) {
+        this.onSearchChargers = callback;
+    }
+
     private void callBack() {
         if (onBackButton != null) {
             onBackButton.call();
+        }
+    }
+
+    private void callSearchChargers() {
+        if (onSearchChargers != null) {
+            onSearchChargers.call();
         }
     }
 
@@ -67,9 +78,14 @@ public class EventView extends Application {
         cardsContainer.getChildren().add(eventCard);
 
         // Back button
-        Button backButton = new Button("Back to Events");
+        Button backButton = new Button("<- Back");
         backButton.setOnAction(e -> callBack());
         cardsContainer.getChildren().add(backButton);
+
+        // ChargerView button
+        Button searchChargingLocations = new Button("Search Charging Locations ->");
+        searchChargingLocations.setOnAction(e -> callSearchChargers());
+        cardsContainer.getChildren().add(searchChargingLocations);
 
         // Add sections to root layout
         root.setLeft(sidebar);
