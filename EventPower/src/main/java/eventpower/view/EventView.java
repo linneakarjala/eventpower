@@ -72,7 +72,6 @@ public class EventView extends Application {
         sampleEvent.setTime("29.10.2025");
         sampleEvent.setCity("Stockholm");
         sampleEvent.setCountry("Sweden");
-        sampleEvent.setVenueName("Avicii Arena");
         sampleEvent.setSegment("Music");
         sampleEvent.setGenre("Pop");
         sampleEvent.setDescription("Wow");
