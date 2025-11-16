@@ -14,7 +14,9 @@ This file should be added to the root of the application!
 
 # Running the application
 
-Run the application with:
+1. Make sure that you have set up the .env file in the root of the repository
+2. Navigate to the EventPower folder
+3. Run the application with:
 
 ```bash
 mvn clean javafx:run
