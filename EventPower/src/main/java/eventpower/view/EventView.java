@@ -9,20 +9,30 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import eventpower.utils.FetchData;
-import eventpower.controller.HandleEventData;
 import eventpower.model.Event;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.List;
-import java.util.Properties;
 
 public class EventView extends Application {
+    private ViewCallback onBackButton = null;
+    private Event event;
+
+    public void setOnBackButton(ViewCallback callback) {
+        this.onBackButton = callback;
+    }
+
+    private void callBack() {
+        if (onBackButton != null) {
+            onBackButton.call();
+        }
+    }
+
+    public void start(Stage stage, Event event) {
+        this.event = event;
+        start(stage);
+    }
 
     @Override
     public void start(Stage stage) {
         BorderPane root = new BorderPane();
-
         VBox sidebar = new VBox(15);
 
         // Sidebar setup
@@ -36,7 +46,6 @@ public class EventView extends Application {
 
         Text title = new Text("Event Charger Finder");
         title.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-
         Separator separator = new Separator();
         sidebar.getChildren().addAll(title, separator);
 
@@ -48,14 +57,19 @@ public class EventView extends Application {
         VBox cardsContainer = new VBox();
         cardsContainer.setSpacing(12);
         cardsContainer.setPadding(new Insets(20));
-
         ScrollPane scrollPane = new ScrollPane(cardsContainer);
         scrollPane.setFitToWidth(true);
         scrollPane.setStyle("-fx-background-color: transparent;");
 
-
-
         centerPanel.getChildren().add(scrollPane);
+
+        EventDetailCard eventCard = new EventDetailCard(this.event);
+        cardsContainer.getChildren().add(eventCard);
+
+        // Back button
+        Button backButton = new Button("Back to Events");
+        backButton.setOnAction(e -> callBack());
+        cardsContainer.getChildren().add(backButton);
 
         // Add sections to root layout
         root.setLeft(sidebar);
@@ -66,26 +80,11 @@ public class EventView extends Application {
         stage.setTitle("EventPower");
         stage.setScene(scene);
         stage.show();
-
-        Event sampleEvent = new Event();
-        sampleEvent.setName("Taylor Swift - Avicii Arena");
-        sampleEvent.setTime("29.10.2025");
-        sampleEvent.setCity("Stockholm");
-        sampleEvent.setCountry("Sweden");
-        sampleEvent.setSegment("Music");
-        sampleEvent.setGenre("Pop");
-        sampleEvent.setDescription("Wow");
-        sampleEvent.setEventUrl("https://example.com");
-        sampleEvent.setExternalLinks("https://example.com");
-
-        EventDetailCard eventCard = new EventDetailCard(sampleEvent);
-        cardsContainer.getChildren().add(eventCard);
     }
 
     private EventDetailCard createEventDetailCard(Event event) {
         return new EventDetailCard(event);
     }
-
 
     public static void main(String[] args) {
         launch();

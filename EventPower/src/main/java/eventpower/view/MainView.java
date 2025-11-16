@@ -18,11 +18,21 @@ import java.util.List;
 import java.util.Properties;
 
 public class MainView extends Application {
+    private EventCallback onEventSelected = null;
+
+    public void setOnEventSelected(EventCallback callback) {
+        this.onEventSelected = callback;
+    }
+
+    private void callEventSelected(Event event) {
+        if (onEventSelected != null) {
+            onEventSelected.call(event);
+        }
+    }
 
     @Override
     public void start(Stage stage) {
         BorderPane root = new BorderPane();
-
         VBox sidebar = new VBox(15);
         SearchBar searchBar = new SearchBar();
 
@@ -37,7 +47,6 @@ public class MainView extends Application {
 
         Text title = new Text("Event Charger Finder");
         title.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-
         Separator separator = new Separator();
         sidebar.getChildren().addAll(title, separator);
 
@@ -50,7 +59,6 @@ public class MainView extends Application {
         VBox cardsContainer = new VBox();
         cardsContainer.setSpacing(12);
         cardsContainer.setPadding(new Insets(20));
-
         ScrollPane scrollPane = new ScrollPane(cardsContainer);
         scrollPane.setFitToWidth(true);
         scrollPane.setStyle("-fx-background-color: transparent;");
@@ -63,7 +71,6 @@ public class MainView extends Application {
         } catch (Exception e) {
             throw new RuntimeException("Failed to load .env file", e);
         }
-
         String ticketmasterKey = props.getProperty("TICKET_MASTER_API_KEY");
 
         // Fetch real events from Ticketmaster
@@ -86,7 +93,6 @@ public class MainView extends Application {
                 EventCard eventCard = createEventCard(event);
                 cardsContainer.getChildren().add(eventCard);
             }
-
         } else {
             // Show error message in UI
             Label errorLabel = new Label("No events found");
@@ -108,8 +114,11 @@ public class MainView extends Application {
     }
 
     private EventCard createEventCard(Event event) {
+        EventCard card = new EventCard(event);
 
-        return new EventCard(event);
+        card.setOnMouseClicked(e -> callEventSelected(event));
+
+        return card;
     }
 
     public static void main(String[] args) {
