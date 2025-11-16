@@ -1,20 +1,21 @@
 package eventpower.view;
 
-import eventpower.view.EventCard;
 import javafx.application.Application;
 import javafx.geometry.*;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import javafx.scene.Group;
-
-import java.io.FileInputStream;
+import eventpower.utils.FetchData;
+import eventpower.controller.HandleEventData;
+import eventpower.model.Event;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.Properties;
 
 public class MainView extends Application {
 
@@ -22,10 +23,8 @@ public class MainView extends Application {
     public void start(Stage stage) {
         BorderPane root = new BorderPane();
 
-        // Create layout
-        HBox hbox = new HBox(20);
         VBox sidebar = new VBox(15);
-
+        SearchBar searchBar = new SearchBar();
 
         // Sidebar setup
         sidebar.setPadding(new Insets(20));
@@ -38,26 +37,66 @@ public class MainView extends Application {
 
         Text title = new Text("Event Charger Finder");
         title.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        sidebar.getChildren().add(title);
+
+        Separator separator = new Separator();
+        sidebar.getChildren().addAll(title, separator);
 
         VBox centerPanel = new VBox(20);
         centerPanel.setPadding(new Insets(20));
         centerPanel.setStyle("-fx-background-color: #F5F5F5;");
-        // Event cards container
+        centerPanel.getChildren().add(searchBar);
+
+        // Event cards container with ScrollPane
         VBox cardsContainer = new VBox();
         cardsContainer.setSpacing(12);
         cardsContainer.setPadding(new Insets(20));
 
-        EventCard card1 = new EventCard("Taylor Swift - Avicii Arena", "29.10.2025");
-        EventCard card2 = new EventCard("JVG - Helsingin jäähalli", "29.10.2025");
-        EventCard card3 = new EventCard("Wicked - Apollo Victoria Theatre", "29.10.2025");
+        ScrollPane scrollPane = new ScrollPane(cardsContainer);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setStyle("-fx-background-color: transparent;");
 
-        cardsContainer.getChildren().addAll(card1, card2, card3);
+        // Load API key
+        var props = new Properties();
+        var envFile = Paths.get(System.getProperty("user.dir"), ".env");
+        try (var inputStream = Files.newInputStream(envFile)) {
+            props.load(inputStream);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load .env file", e);
+        }
 
-        centerPanel.getChildren().add(cardsContainer);
+        String ticketmasterKey = props.getProperty("TICKET_MASTER_API_KEY");
+
+        // Fetch real events from Ticketmaster
+        String url = "https://app.ticketmaster.com/discovery/v2/events?city=Tampere&countryCode=FI&apikey=" + ticketmasterKey;
+        FetchData fetcher = new FetchData();
+        String eventData = fetcher.fetch(url);
+
+        // Parse events using the updated method
+        HandleEventData handler = new HandleEventData();
+        List<Event> events = handler.parseEventData(eventData);
+
+        if (!events.isEmpty()) {
+            // Save events
+            for (Event event : events) {
+                handler.saveEvent(event);
+            }
+
+            // Create cards for each event
+            for (Event event : events) {
+                EventCard eventCard = createEventCard(event);
+                cardsContainer.getChildren().add(eventCard);
+            }
+
+        } else {
+            // Show error message in UI
+            Label errorLabel = new Label("No events found");
+            errorLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #666;");
+            cardsContainer.getChildren().add(errorLabel);
+        }
+
+        centerPanel.getChildren().add(scrollPane);
 
         // Add sections to root layout
-        root.setTop(hbox);
         root.setLeft(sidebar);
         root.setCenter(centerPanel);
 
@@ -66,6 +105,11 @@ public class MainView extends Application {
         stage.setTitle("EventPower");
         stage.setScene(scene);
         stage.show();
+    }
+
+    private EventCard createEventCard(Event event) {
+
+        return new EventCard(event);
     }
 
     public static void main(String[] args) {
