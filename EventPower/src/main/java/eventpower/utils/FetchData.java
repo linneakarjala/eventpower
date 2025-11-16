@@ -13,20 +13,32 @@ public class FetchData {
 
     }
 
-    public String fetch(String url){
+    public String fetch(String url) {
 
-        // create http client
-        try(CloseableHttpClient httpclient = HttpClients.createDefault()) {
-            // execute GET method with http client
-            return httpclient.execute(
-                    new HttpGet(url),
-                    response -> {
-                        // extract response body
-                        String body = EntityUtils.toString(response.getEntity());
-                        return body;
-                    });
-        }
-        catch(IOException error) {
+        try (CloseableHttpClient httpclient = HttpClients.createDefault()) {
+            HttpGet request = new HttpGet(url);
+
+            // add User-Agent like a browser and accept JSON. Openchargemap requires this.
+            // gives otherwise {"status":"error","description":"API requests by robots are temporarily disabled."}
+            request.addHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) EventPower/1.0");
+            request.addHeader("Accept", "application/json");
+
+            // Execute request and return response body
+            return httpclient.execute(request, response -> {
+                String body = EntityUtils.toString(response.getEntity());
+
+                /*
+                int statusCode = response.getCode();
+                System.out.println("HTTP Status: " + statusCode);
+
+                if (statusCode != 200) {
+                    System.out.println("Warning: Non-OK response body:\n" + body);
+                }
+                */
+                return body;
+            });
+
+        } catch (IOException error) {
             System.out.println("Error: " + error.getMessage());
             return "";
         }
