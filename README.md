@@ -1,5 +1,10 @@
 # COMP.SE.110 — Group assignment repository
 
-This repository is meant for storing your work regarding the group assignment in the Software Design course.
+Run the application  with: mvn clean javafx:run
 
-Modify this file as appropriate for your group assignment.
+The application has been tested in Windows 11 and Linux omarchy 3.1 operating systems with Java 21 installed.
+
+API keys are in the.env file. The file is needed for the program to work.
+- You need to add it in the root of the application! 
+
+
