@@ -1,6 +1,8 @@
 package eventpower.controller;
 
+import eventpower.model.Charger;
 import eventpower.model.Event;
+import eventpower.view.ChargerView;
 import eventpower.view.EventView;
 import eventpower.view.MainView;
 import javafx.stage.Stage;
@@ -26,7 +28,17 @@ public class Presenter {
 
         // Set callback for back button
         eventView.setOnBackButton(this::showMainView);
+        eventView.setOnSearchChargers(() -> showChargerView(event));
 
         eventView.start(mainStage, event);
+    }
+
+    public void showChargerView(Event event) {
+        ChargerView chargerView = new ChargerView();
+        chargerView.setEvent(event);
+
+        // Set callback for back button
+        chargerView.setOnBackButton(() -> showEventView(event));
+        chargerView.start(mainStage);
     }
 }
