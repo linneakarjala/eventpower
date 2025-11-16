@@ -1,10 +1,26 @@
 # COMP.SE.110 — Group assignment repository
 
-Run the application  with: mvn clean javafx:run
+# EventPower
 
-The application has been tested in Windows 11 and Linux omarchy 3.1 operating systems with Java 21 installed.
+This is a Java application for locating the nearest electric car chargers for an event.
 
-API keys are in the.env file. The file is needed for the program to work.
-- You need to add it in the root of the application! 
+# Used Apis
+- TicketMaster
+- OpenChargeMap
 
+# API keys
+API keys are stored in a .env file. The file is needed for the program to work. You can refer to the .env.example file.
+This file should be added to the root of the application!
+
+# Running the application
+
+Run the application with:
+
+```bash
+mvn clean javafx:run
+```
+
+# Tested platforms
+
+The application has been tested in Windows 11 and Omarchy Linux 3.1 operating systems with Java 25 installed.
 
