@@ -73,12 +73,15 @@ public class MainView extends Application {
         }
         String ticketmasterKey = props.getProperty("TICKET_MASTER_API_KEY");
 
+        // FEEDBACK: This is UI/frontend code. Should be separated from backend logic. Backend should only provide data via API, not handle UI rendering.
+        // Hardcoded api call to fetch events
         // Fetch real events from Ticketmaster
         String url = "https://app.ticketmaster.com/discovery/v2/events?city=Tampere&countryCode=FI&apikey=" + ticketmasterKey;
         FetchData fetcher = new FetchData();
         String eventData = fetcher.fetch(url);
 
         // Parse events
+        // FEEDBACK: Parsing logic should be moved to a service layer in backend. Views should only handle UI rendering. Views interact with controllers/services for data.
         HandleEventData handler = new HandleEventData();
         List<Event> events = handler.parseEventData(eventData);
 

@@ -23,10 +23,10 @@ public class Presenter {
         mainView.start(mainStage);
     }
 
+    // FEEDBACK: Presenter logic mixes navigation and data handling. In backend, navigation is handled by frontend, and backend exposes REST endpoints.
     public void showEventView(Event event) {
         EventView eventView = new EventView();
 
-        // Set callback for back button
         eventView.setOnBackButton(this::showMainView);
         eventView.setOnSearchChargers(() -> showChargerView(event));
 

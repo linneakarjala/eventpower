@@ -13,6 +13,7 @@ public class Event {
     private String externalLinks;
     private Float latitude;
     private Float longitude;
+    // FEEDBACK: This model should be annotated as an Entity if using JPA for backend persistence.
 
     public Event() {
     }

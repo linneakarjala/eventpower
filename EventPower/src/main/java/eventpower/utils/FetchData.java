@@ -7,6 +7,16 @@ import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
 
+/** 
+ * Utility class is useful for HTTP requests, but consider refactoring for better testability and maintainability.
+ * In a backend (Spring Boot) context, refactor this as a @Service or @Component and inject dependencies (e.g., RestTemplate or WebClient).
+ * Avoid direct use in UI code. Instead, expose backend endpoints and let frontend call them.
+ * Add error handling, logging, and possibly retry logic for robustness.
+ * Make method signatures more generic (e.g., support POST, headers, etc.) if needed for future API integrations.
+ * For unit testing, consider using interfaces and dependency injection.
+ * Remove hardcoded User-Agent if possible, or make it configurable.
+**/
+
 public class FetchData {
 
     public FetchData() {

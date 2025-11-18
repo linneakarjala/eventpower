@@ -8,15 +8,17 @@ import org.json.JSONArray;
 
 import eventpower.model.Event;
 
+// FEEDBACK: This class mixes data handling logic that should be in backend services/repositories.
 
 public class HandleEventData {
 
     public HandleEventData(){}
 
 
+    // FEEDBACK: This is in-memory storage. Should be replaced with persistent storage (e.g., database/repository in backend).
     private List<Event> savedEvents = new ArrayList<>();
 
-    
+    // FEEDBACK: Parsing logic should be moved to a service layer in backend. Controller should only handle HTTP requests.
     public List<Event> parseEventData(String body) {
         // palautettava lista
         List<Event> eventList = new ArrayList<>();
@@ -129,10 +131,12 @@ public class HandleEventData {
     return eventList;
 }
 
+    // FEEDBACK: Saving should be handled by a repository/service, not directly in controller logic.
     public void saveEvent(Event event){
         savedEvents.add(event);
     }
 
+    // FEEDBACK: Removing should be handled by a repository/service, not directly in controller logic.
     public void removeEvent(Event event){
         savedEvents.remove(event);
     }
