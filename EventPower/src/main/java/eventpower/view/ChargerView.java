@@ -18,8 +18,36 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Properties;
+import com.gluonhq.attach.position.Position;
+import com.gluonhq.attach.position.PositionService;
+import com.gluonhq.attach.util.Platform;
+import com.gluonhq.attach.util.Services;
+import com.gluonhq.maps.MapLayer;
+import com.gluonhq.maps.MapPoint;
+import com.gluonhq.maps.MapView;
+import javafx.application.Application;
+import javafx.beans.property.ReadOnlyObjectProperty;
+import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Group;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.LogManager;
+import java.util.logging.Logger;
+
 
 public class ChargerView extends Application {
+
+    private MapPoint mapPoint;
+
     private ViewCallback onBackButton = null;
     private ChargerCallBack onChargerSelected = null;
     private Event event;
@@ -49,6 +77,14 @@ public class ChargerView extends Application {
 
     @Override
     public void start(Stage stage) {
+
+
+        StackPane sp = new StackPane();
+
+        MapView view = new MapView();
+        view.addLayer(positionLayer());
+        view.setZoom(3);
+
         BorderPane root = new BorderPane();
         VBox sidebar = new VBox(15);
         SearchBar searchBar = new SearchBar();
@@ -79,6 +115,10 @@ public class ChargerView extends Application {
         ScrollPane scrollPane = new ScrollPane(cardsContainer);
         scrollPane.setFitToWidth(true);
         scrollPane.setStyle("-fx-background-color: transparent;");
+
+        cardsContainer.getChildren().add(sp);
+        sp.getChildren().add(view);
+        sp.setPrefSize(300.d, 500.d);
 
         // Load API key
         var props = new Properties();
@@ -146,6 +186,35 @@ public class ChargerView extends Application {
         card.setOnMouseClicked(e -> callChargerSelected(charger));
 
         return card;
+    }
+
+    private MapLayer positionLayer() {
+        return Services.get(PositionService.class)
+                .map(positionService -> {
+                    positionService.start();
+
+                    ReadOnlyObjectProperty<Position> positionProperty = positionService.positionProperty();
+                    Position position = positionProperty.get();
+                    if (position == null) {
+                        position = new Position(50., 4.);
+                    }
+                    mapPoint = new MapPoint(position.getLatitude(), position.getLongitude());
+
+                    PoiLayer answer = new PoiLayer();
+                    answer.addPoint(mapPoint, new Circle(7, Color.RED));
+
+                    positionProperty.addListener(e -> {
+                        Position pos = positionProperty.get();
+                        mapPoint.update(pos.getLatitude(), pos.getLongitude());
+                    });
+                    return answer;
+                })
+                .orElseGet(() -> {
+                    PoiLayer answer = new PoiLayer();
+                    mapPoint = new MapPoint(50., 4.);
+                    answer.addPoint(mapPoint, new Circle(7, Color.RED));
+                    return answer;
+                });
     }
 
     public static void main(String[] args) {
