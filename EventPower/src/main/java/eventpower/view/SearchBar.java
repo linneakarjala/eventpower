@@ -6,7 +6,7 @@ public class SearchBar extends TextField {
 
     public SearchBar() {
         this.setPromptText("Search for events...");
-        this.setPrefWidth(600);
+        this.setPrefWidth(400);
         this.setStyle("-fx-background-color: white; " +
                 "-fx-padding: 14 12;" +
                 "-fx-border-color: #d6d3d1; " +

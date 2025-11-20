@@ -48,7 +48,7 @@ public class EventView extends Application {
 
         // Sidebar setup
         sidebar.setPadding(new Insets(20));
-        sidebar.setPrefWidth(369);
+        sidebar.setPrefWidth(320);
         sidebar.setStyle("-fx-background-color: EFE5CC;");
 
         Text subtitle = new Text("event info");
@@ -92,7 +92,7 @@ public class EventView extends Application {
         root.setCenter(centerPanel);
 
         // Scene setup
-        Scene scene = new Scene(root, 950, 600);
+        Scene scene = new Scene(root, 1920, 1080);
         stage.setTitle("EventPower");
         stage.setScene(scene);
         stage.show();

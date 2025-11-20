@@ -79,11 +79,15 @@ public class ChargerView extends Application {
     public void start(Stage stage) {
 
 
-        StackPane sp = new StackPane();
+        VBox mapbox = new VBox(20);
 
-        MapView view = new MapView();
-        view.addLayer(positionLayer());
-        view.setZoom(3);
+        MapView mapView = new MapView();
+        mapView.setPrefSize(960, 400);
+        VBox.setVgrow(mapView, Priority.ALWAYS);
+        mapView.setZoom(5);
+        mapView.addLayer(positionLayer());
+        mapbox.setPrefSize(960.d, 960.d);
+        mapbox.setMinSize(960, 960);
 
         BorderPane root = new BorderPane();
         VBox sidebar = new VBox(15);
@@ -91,7 +95,7 @@ public class ChargerView extends Application {
 
         // Sidebar setup
         sidebar.setPadding(new Insets(20));
-        sidebar.setPrefWidth(369);
+        sidebar.setPrefWidth(320);
         sidebar.setStyle("-fx-background-color: EFE5CC;");
 
         Text subtitle = new Text("event info");
@@ -107,12 +111,14 @@ public class ChargerView extends Application {
         centerPanel.setPadding(new Insets(20));
         centerPanel.setStyle("-fx-background-color: #F5F5F5;");
         centerPanel.getChildren().add(searchBar);
+        centerPanel.setPrefWidth(640);
 
-        VBox rightPanel = new VBox((20));
-        centerPanel.setPadding(new Insets(20));
-        centerPanel.setStyle("-fx-background-color: #F5F5F5;");
 
-        rightPanel.getChildren().add(sp);
+        VBox rightPanel = new VBox();
+        rightPanel.setPadding(new Insets(20));
+        rightPanel.setStyle("-fx-background-color: #F5F5F5;");
+        rightPanel.getChildren().add(mapbox);
+        rightPanel.setPrefWidth(960);
 
         // Event cards container with ScrollPane
         VBox cardsContainer = new VBox();
@@ -122,8 +128,8 @@ public class ChargerView extends Application {
         scrollPane.setFitToWidth(true);
         scrollPane.setStyle("-fx-background-color: transparent;");
 
-        sp.getChildren().add(view);
-        sp.setPrefSize(300.d, 500.d);
+        mapbox.getChildren().add(mapView);
+        mapbox.setPrefSize(300.d, 500.d);
 
         // Load API key
         var props = new Properties();
@@ -180,7 +186,7 @@ public class ChargerView extends Application {
         root.setRight(rightPanel);
 
         // Scene setup
-        Scene scene = new Scene(root, 950, 600);
+        Scene scene = new Scene(root, 1920, 1080);
         stage.setTitle("EventPower");
         stage.setScene(scene);
         stage.show();
