@@ -108,6 +108,12 @@ public class ChargerView extends Application {
         centerPanel.setStyle("-fx-background-color: #F5F5F5;");
         centerPanel.getChildren().add(searchBar);
 
+        VBox rightPanel = new VBox((20));
+        centerPanel.setPadding(new Insets(20));
+        centerPanel.setStyle("-fx-background-color: #F5F5F5;");
+
+        rightPanel.getChildren().add(sp);
+
         // Event cards container with ScrollPane
         VBox cardsContainer = new VBox();
         cardsContainer.setSpacing(12);
@@ -116,7 +122,6 @@ public class ChargerView extends Application {
         scrollPane.setFitToWidth(true);
         scrollPane.setStyle("-fx-background-color: transparent;");
 
-        cardsContainer.getChildren().add(sp);
         sp.getChildren().add(view);
         sp.setPrefSize(300.d, 500.d);
 
@@ -172,6 +177,7 @@ public class ChargerView extends Application {
         // Add sections to root layout
         root.setLeft(sidebar);
         root.setCenter(centerPanel);
+        root.setRight(rightPanel);
 
         // Scene setup
         Scene scene = new Scene(root, 950, 600);
