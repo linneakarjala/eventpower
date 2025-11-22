@@ -1,5 +1,6 @@
 package eventpower.view;
 
+import eventpower.entity.Event;
 import javafx.application.Application;
 import javafx.geometry.*;
 import javafx.scene.Scene;
@@ -9,7 +10,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import eventpower.model.Event;
 
 public class EventView extends Application {
     private ViewCallback onBackButton = null;

@@ -10,8 +10,9 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import eventpower.utils.FetchData;
-import eventpower.controller.HandleEventData;
-import eventpower.model.Event;
+import eventpower.entity.Event;
+import eventpower.service.implementation.HandleEventDataImpl;
+
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
@@ -79,7 +80,7 @@ public class MainView extends Application {
         String eventData = fetcher.fetch(url);
 
         // Parse events
-        HandleEventData handler = new HandleEventData();
+        HandleEventDataImpl handler = new HandleEventDataImpl();
         List<Event> events = handler.parseEventData(eventData);
 
         if (!events.isEmpty()) {

@@ -1,17 +1,18 @@
-package eventpower.controller;
+package eventpower.service.implementation;
 
 import java.util.List;
 import java.util.ArrayList;
 
 import org.json.JSONObject;
+
+import eventpower.entity.Event;
+
 import org.json.JSONArray;
 
-import eventpower.model.Event;
 
+public class HandleEventDataImpl {
 
-public class HandleEventData {
-
-    public HandleEventData(){}
+    public HandleEventDataImpl(){}
 
 
     private List<Event> savedEvents = new ArrayList<>();

@@ -1,4 +1,4 @@
-package eventpower.model;
+package eventpower.entity;
 
 import java.util.ArrayList;
 import java.util.List;

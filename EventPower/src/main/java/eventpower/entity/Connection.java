@@ -1,4 +1,4 @@
-package eventpower.model;
+package eventpower.entity;
 
 public class Connection {
 
@@ -7,6 +7,10 @@ public class Connection {
     private float powerKW;
     private String quantity;
 
+    // default constructor (optional but recommended)
+    public Connection() {
+    }
+
     // constructor
     public Connection(String connectionType, String level, float powerKW, String quantity) {
 
@@ -14,10 +18,9 @@ public class Connection {
         this.level = level;
         this.powerKW = powerKW;
 
-        if(quantity == "null") {
+        if ("null".equals(quantity)) {
             this.quantity = "1";
-        }
-        else {
+        } else {
             this.quantity = quantity;
         }
     }
@@ -27,12 +30,4 @@ public class Connection {
     public String getLevel() { return level; }
     public float getPowerKW() { return powerKW; }
     public String getQuantity() { return quantity; }
-
-    /*
-    @Override
-    public String toString() {
-        return "ConnectionTypeID=" + connectionTypeID +
-               ", LevelID=" + levelID +
-               ", Power=" + powerKW + "kW";
-    } */
 }

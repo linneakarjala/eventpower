@@ -1,4 +1,4 @@
-package eventpower.model;
+package eventpower.entity;
 
 public class Event {
     private String name;

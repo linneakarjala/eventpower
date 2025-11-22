@@ -1,6 +1,6 @@
 package eventpower.view;
 
-import eventpower.model.Charger;
+import eventpower.entity.Charger;
 
 public interface ChargerCallBack {
     void call(Charger charger);

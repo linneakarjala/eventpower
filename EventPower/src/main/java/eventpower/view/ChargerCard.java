@@ -1,6 +1,6 @@
 package eventpower.view;
 
-import eventpower.model.Charger;
+import eventpower.entity.Charger;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;

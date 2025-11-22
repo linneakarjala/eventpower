@@ -1,7 +1,7 @@
 package eventpower.controller;
 
-import eventpower.model.Charger;
-import eventpower.model.Event;
+import eventpower.entity.Charger;
+import eventpower.entity.Event;
 import eventpower.view.ChargerView;
 import eventpower.view.EventView;
 import eventpower.view.MainView;

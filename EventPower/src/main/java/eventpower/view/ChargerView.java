@@ -1,7 +1,5 @@
 package eventpower.view;
 
-import eventpower.controller.HandleChargerData;
-import eventpower.model.Charger;
 import javafx.application.Application;
 import javafx.geometry.*;
 import javafx.scene.Scene;
@@ -12,8 +10,11 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import eventpower.utils.FetchData;
-import eventpower.controller.HandleEventData;
-import eventpower.model.Event;
+import eventpower.entity.Charger;
+import eventpower.entity.Event;
+import eventpower.service.implementation.HandleChargerDataImpl;
+import eventpower.service.implementation.HandleEventDataImpl;
+
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
@@ -105,7 +106,7 @@ public class ChargerView extends Application {
         String chargerData = fetcher.fetch(url);
 
         // Parse charger data
-        HandleChargerData handler = new HandleChargerData();
+        HandleChargerDataImpl handler = new HandleChargerDataImpl();
         List<Charger> chargers = handler.parseChargerData(chargerData);
 
         if (!chargers.isEmpty()) {
