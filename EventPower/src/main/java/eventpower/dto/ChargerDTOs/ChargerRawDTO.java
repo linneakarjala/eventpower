@@ -1,6 +1,7 @@
-package eventpower.dto;
+package eventpower.dto.ChargerDTOs;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.List;
 
 public class ChargerRawDTO {

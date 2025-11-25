@@ -2,8 +2,8 @@ package eventpower.service;
 
 import java.util.List;
 
+import eventpower.dto.ChargerDTOs.ChargerRawDTO;
 import eventpower.entity.Charger;
-import eventpower.dto.ChargerRawDTO;
 
 public interface HandleChargerData {
 

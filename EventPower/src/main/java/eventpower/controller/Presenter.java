@@ -1,6 +1,5 @@
 package eventpower.controller;
 
-import eventpower.entity.Charger;
 import eventpower.entity.Event;
 import eventpower.view.ChargerView;
 import eventpower.view.EventView;

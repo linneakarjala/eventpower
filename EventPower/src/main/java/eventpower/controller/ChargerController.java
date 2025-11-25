@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
 
-import eventpower.dto.ChargerRawDTO;
+import eventpower.dto.ChargerDTOs.ChargerRawDTO;
 import eventpower.entity.Charger;
 import eventpower.service.HandleChargerData;
 

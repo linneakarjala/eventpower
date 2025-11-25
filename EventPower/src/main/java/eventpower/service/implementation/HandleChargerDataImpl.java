@@ -7,9 +7,10 @@ import eventpower.entity.Charger;
 import eventpower.entity.Connection;
 import eventpower.utils.IdMap;
 import eventpower.service.HandleChargerData;
-import eventpower.dto.ChargerRawDTO;
-import eventpower.dto.AddressInfo;
-import eventpower.dto.ConnectionRawDTO;
+import eventpower.dto.ChargerDTOs.AddressInfo;
+import eventpower.dto.ChargerDTOs.ChargerRawDTO;
+import eventpower.dto.ChargerDTOs.ConnectionRawDTO;
+
 import org.springframework.stereotype.Service;
 
 @Service
