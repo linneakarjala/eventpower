@@ -1,9 +1,8 @@
 package com.eventpower;
 
 import com.eventpower.EventApplication.StageReadyEvent;
+import com.eventpower.view.MainView;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationListener;
