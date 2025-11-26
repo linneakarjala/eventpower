@@ -16,36 +16,13 @@ public class ConnectionRawDTO {
     @JsonProperty("Quantity")
     private String quantity;
 
-    public Integer getConnectionTypeID() {
-        return connectionTypeID;
-    }
-
-    public void setConnectionTypeID(Integer connectionTypeID) {
-        this.connectionTypeID = connectionTypeID;
-    }
-
-    public Integer getLevelID() {
-        return levelID;
-    }
-
-    public void setLevelID(Integer levelID) {
-        this.levelID = levelID;
-    }
-
-    public Double getPowerKW() {
-        return powerKW;
-    }
-
-    public void setPowerKW(Double powerKW) {
-        this.powerKW = powerKW;
-    }
-
-    public String getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(String quantity) {
-        this.quantity = quantity;
-    }
+    public Integer getConnectionTypeID() {return connectionTypeID;}
+    public void setConnectionTypeID(Integer connectionTypeID) {this.connectionTypeID = connectionTypeID;}
+    public Integer getLevelID() {return levelID;}
+    public void setLevelID(Integer levelID) {this.levelID = levelID;}
+    public Double getPowerKW() {return powerKW;}
+    public void setPowerKW(Double powerKW) {this.powerKW = powerKW;}
+    public String getQuantity() {return quantity;}
+    public void setQuantity(String quantity) {this.quantity = quantity;}
 }
 

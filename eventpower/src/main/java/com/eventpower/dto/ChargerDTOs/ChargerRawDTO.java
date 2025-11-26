@@ -18,36 +18,13 @@ public class ChargerRawDTO {
     @JsonProperty("Connections")
     private List<ConnectionRawDTO> connections;
 
-    public AddressInfo getAddressInfo() {
-        return addressInfo;
-    }
-
-    public void setAddressInfo(AddressInfo addressInfo) {
-        this.addressInfo = addressInfo;
-    }
-
-    public Integer getUsageTypeID() {
-        return usageTypeID;
-    }
-
-    public void setUsageTypeID(Integer usageTypeID) {
-        this.usageTypeID = usageTypeID;
-    }
-
-    public String getUsageCost() {
-        return usageCost;
-    }
-
-    public void setUsageCost(String usageCost) {
-        this.usageCost = usageCost;
-    }
-
-    public List<ConnectionRawDTO> getConnections() {
-        return connections;
-    }
-
-    public void setConnections(List<ConnectionRawDTO> connections) {
-        this.connections = connections;
-    }
+    public AddressInfo getAddressInfo() {return addressInfo;}
+    public void setAddressInfo(AddressInfo addressInfo) {this.addressInfo = addressInfo;}
+    public Integer getUsageTypeID() {return usageTypeID;}
+    public void setUsageTypeID(Integer usageTypeID) {this.usageTypeID = usageTypeID;}
+    public String getUsageCost() {return usageCost;}
+    public void setUsageCost(String usageCost) {this.usageCost = usageCost;}
+    public List<ConnectionRawDTO> getConnections() {return connections;}
+    public void setConnections(List<ConnectionRawDTO> connections) {this.connections = connections;}
 }
 

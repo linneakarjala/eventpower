@@ -3,14 +3,14 @@ package com.eventpower.service;
 import java.util.List;
 
 import com.eventpower.entity.Event;
-//import com.eventpower.dto.EventDTOs.EventRawDTO;
+import com.eventpower.dto.EventDTOs.EventRawDTO;
 
 public interface HandleEventData {
 
     /**
      * Muuntaa EventRawDTO-listan Event-entiteeteiksi
      */
-    //public List<Event> convert(List<EventRawDTO> rawList);
+    public List<Event> convert(List<EventRawDTO> rawList);
 
     /**
      * Tallentaa ladatut Eventit
