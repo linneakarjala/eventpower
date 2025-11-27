@@ -15,12 +15,6 @@ public class EventApplication extends Application {
     public void init() {
         applicationContext = new SpringApplicationBuilder(EventpowerApplication.class)
                 .run(getParameters().getRaw().toArray(new String[0]));
-
-        // Test the service
-        EventService eventService = applicationContext.getBean(EventService.class);
-        System.out.println("Testing API Client");
-        var events = eventService.fetchEventsFromTicketmaster("Helsinki");
-        System.out.println("Fetched " + events.size() + " events from Ticketmaster");
     }
 
     @Override
