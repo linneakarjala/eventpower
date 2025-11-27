@@ -34,4 +34,13 @@ public class EventApiClient {
     public EventDTO getEventById(Long id) {
         return restTemplate.getForObject(baseUrl + "/" + id, EventDTO.class);
     }
+
+    public List<EventDTO> getEventsByKeyword(String keyword) {
+        return restTemplate.exchange(
+                baseUrl + "/keyword",
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<List<EventDTO>>() {}
+        ).getBody();
+    }
 }
