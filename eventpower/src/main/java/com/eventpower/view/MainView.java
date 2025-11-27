@@ -1,6 +1,7 @@
 package com.eventpower.view;
 
 import com.eventpower.service.EventService;
+import com.eventpower.utils.EventApiClient;
 import javafx.geometry.*;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -16,10 +17,10 @@ import java.util.List;
 @Component
 public class MainView {
     private EventCallback onEventSelected = null;
-    private final EventService eventService;
+    private EventApiClient eventApiClient;
 
-    public MainView(EventService eventService) {
-        this.eventService = eventService;
+    public MainView(EventApiClient eventApiClient) {
+        this.eventApiClient = eventApiClient;
     }
 
     public void setOnEventSelected(EventCallback callback) {
@@ -64,8 +65,8 @@ public class MainView {
         scrollPane.setFitToWidth(true);
         scrollPane.setStyle("-fx-background-color: transparent;");
 
-        // Create mock events
-        List<EventDTO> events = eventService.getSuggestedEvents();
+        // Get suggested events
+        List<EventDTO> events = eventApiClient.getSuggestedEvents();
 
         if (!events.isEmpty()) {
             // Create cards for each event
