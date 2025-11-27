@@ -1,9 +1,6 @@
 package com.eventpower.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Event {
@@ -18,8 +15,14 @@ public class Event {
     private String segment;
     private String genre;
     private String priceRange;
+
+    @Column(columnDefinition = "TEXT")
     private String description;
+
+    @Column(columnDefinition = "TEXT")
     private String eventURL;
+
+    @Column(columnDefinition = "TEXT")
     private String externalLinks;
     private Float latitude;
     private Float longitude;
