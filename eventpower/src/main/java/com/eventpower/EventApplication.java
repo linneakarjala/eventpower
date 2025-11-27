@@ -1,5 +1,6 @@
 package com.eventpower;
 
+import com.eventpower.service.EventService;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.stage.Stage;
@@ -12,7 +13,14 @@ public class EventApplication extends Application {
 
     @Override
     public void init() {
-        applicationContext = new SpringApplicationBuilder(EventpowerApplication.class).run();
+        applicationContext = new SpringApplicationBuilder(EventpowerApplication.class)
+                .run(getParameters().getRaw().toArray(new String[0]));
+
+        // Test the service
+        EventService eventService = applicationContext.getBean(EventService.class);
+        System.out.println("Testing API Client");
+        var events = eventService.fetchEventsFromTicketmaster("Helsinki");
+        System.out.println("Fetched " + events.size() + " events from Ticketmaster");
     }
 
     @Override
