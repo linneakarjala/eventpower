@@ -6,6 +6,7 @@ import java.util.Optional;
 
 public interface EventService {
     List<EventDTO> getAllEvents();
+    List<EventDTO> getSuggestedEvents();
     Optional<EventDTO> getEventById(Long id);
     EventDTO saveEvent(EventDTO event);
     void deleteEvent(Long id);

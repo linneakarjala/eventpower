@@ -1,5 +1,6 @@
 package com.eventpower.view;
 
+import com.eventpower.service.EventService;
 import javafx.geometry.*;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -15,6 +16,11 @@ import java.util.List;
 @Component
 public class MainView {
     private EventCallback onEventSelected = null;
+    private final EventService eventService;
+
+    public MainView(EventService eventService) {
+        this.eventService = eventService;
+    }
 
     public void setOnEventSelected(EventCallback callback) {
         this.onEventSelected = callback;
@@ -59,11 +65,11 @@ public class MainView {
         scrollPane.setStyle("-fx-background-color: transparent;");
 
         // Create mock events
-        List<EventDTO> mockEvents = createMockEvents();
+        List<EventDTO> events = eventService.getSuggestedEvents();
 
-        if (!mockEvents.isEmpty()) {
+        if (!events.isEmpty()) {
             // Create cards for each event
-            for (EventDTO event : mockEvents) {
+            for (EventDTO event : events) {
                 EventCard eventCard = createEventCard(event);
                 cardsContainer.getChildren().add(eventCard);
             }
@@ -87,56 +93,5 @@ public class MainView {
         EventCard card = new EventCard(event);
         card.setOnMouseClicked(e -> callEventSelected(event));
         return card;
-    }
-
-    private List<EventDTO> createMockEvents() {
-        List<EventDTO> events = new ArrayList<>();
-
-        events.add(new EventDTO(
-                "Taylor Swift",
-                "29.10.2025",
-                "Sweden",
-                "Stockholm",
-                "Music",
-                "Pop",
-                "€25.00 - €85.00",
-                "Lorem Ipsum",
-                "https://www.ticketmaster.fi/event/taylor-swift",
-                "facebook.com/taylor-swift",
-                61.4978f,
-                23.7610f
-        ));
-
-        events.add(new EventDTO(
-                "JVG - Helsingin jäähalli",
-                "29.10.2025",
-                "Finland",
-                "Helsinki",
-                "Music",
-                "Pop",
-                "€25.00 - €85.00",
-                "Lorem Ipsum",
-                "https://www.ticketmaster.fi/event/jvg",
-                "facebook.com/jvg",
-                61.4978f,
-                23.7610f
-        ));
-
-        events.add(new EventDTO(
-                "Wicked - Apollo Victoria Theatre",
-                "29.10.2025",
-                "United Kingdom",
-                "London",
-                "Musical",
-                "Pop",
-                "€25.00 - €85.00",
-                "Lorem Ipsum",
-                "https://www.ticketmaster.fi/event/wicked",
-                "facebook.com/wicked",
-                61.4978f,
-                23.7610f
-        ));
-
-        return events;
     }
 }

@@ -26,6 +26,15 @@ public class EventController {
         return eventService.getAllEvents();
     }
 
+    // Suggest events
+    @GetMapping("/suggest")
+    public List<EventDTO> suggestEvents() {
+        System.out.println("Fetching suggested events");
+        List<EventDTO> events = eventService.getSuggestedEvents();
+        System.out.println("Found " + events.size() + " events");
+        return events;
+    }
+
     // Get event by ID
     @GetMapping("/{id}")
     public ResponseEntity<EventDTO> getEvent(@PathVariable Long id) {

@@ -58,6 +58,35 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
+    public List<EventDTO> getSuggestedEvents() {
+        String url = "https://app.ticketmaster.com/discovery/v2/suggest?countryCode=FI" +
+                "&apikey=" + apiKey;
+
+        String jsonResponse = apiClient.fetchData(url);
+
+        System.out.println("API Response received");
+
+        // Parse events using your handler
+        List<Event> events = eventDataHandler.parseEventData(jsonResponse);
+
+        System.out.println("Parsed " + events.size() + " events from Ticketmaster");
+
+        // Save all events directly to database
+        List<Event> savedEvents = new ArrayList<>();
+        for (Event event : events) {
+            Event saved = eventRepository.save(event);
+            savedEvents.add(saved);
+        }
+
+        System.out.println("Saved " + savedEvents.size() + " events to database");
+
+        // Convert to DTOs and return
+        return savedEvents.stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public List<EventDTO> fetchEventsFromTicketmaster(String city) {
         String url = "https://app.ticketmaster.com/discovery/v2/events?city=" + city +
                 "&countryCode=FI&apikey=" + apiKey;
