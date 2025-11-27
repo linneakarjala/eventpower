@@ -12,4 +12,5 @@ public interface EventService {
     void deleteEvent(Long id);
 
     List<EventDTO> fetchEventsFromTicketmaster(String city);
+    List<EventDTO> fetchEventsByKeyword(String keyword);
 }
