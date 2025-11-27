@@ -4,6 +4,7 @@ import com.eventpower.dto.ChargerDTO;
 import com.eventpower.dto.ConnectionDTO;
 import com.eventpower.dto.EventDTO;
 import com.eventpower.entity.Charger;
+import com.eventpower.service.ChargerMapper;
 import com.eventpower.entity.Connection;
 import com.eventpower.entity.Event;
 import com.eventpower.repository.ChargerRepository;
@@ -106,8 +107,9 @@ public class ChargerServiceImpl implements ChargerService {
         System.out.println("Saved " + savedChargers.size() + " chargers to database");
 
         // Convert to DTOs and return
+        ChargerMapper chargerMapper = new ChargerMapper();
         return savedChargers.stream()
-                .map(this::convertToDTO)
+                .map(chargerMapper)
                 .collect(Collectors.toList());
     }
 
