@@ -1,9 +1,16 @@
 package com.eventpower.entity;
 
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 public class Charger {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+
     // class attributes
     private String title;
     private String address;
@@ -14,6 +21,8 @@ public class Charger {
     private String usageType;
     private String usageCost;
 
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "charger_id")
     private List<Connection> connections = new ArrayList<>();
 
     private float longitude;
@@ -32,8 +41,12 @@ public class Charger {
     public void setUsageType(String usageType) {this.usageType = usageType;}
     public void setUsageCost(String usageCost) {this.usageCost = usageCost;}
 
-    public void setConnections(Connection connection) {
+    public void addConnection(Connection connection) {
         this.connections.add(connection);
+    }
+
+    public void setConnections(List<Connection> connections) {
+        this.connections = connections;
     }
     public void setLocation(float longitude, float latitude) {
         this.longitude = longitude;
