@@ -37,7 +37,7 @@ public class EventApiClient {
 
     public List<EventDTO> getEventsByKeyword(String keyword) {
         return restTemplate.exchange(
-                baseUrl + "/keyword",
+                baseUrl + "/fetch/keyword/" + keyword ,
                 HttpMethod.GET,
                 null,
                 new ParameterizedTypeReference<List<EventDTO>>() {}

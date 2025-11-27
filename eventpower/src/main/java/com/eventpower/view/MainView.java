@@ -81,7 +81,7 @@ public class MainView {
     }
 
     private void loadEvents(VBox cardsContainer, List<EventDTO> events) {
-
+        cardsContainer.getChildren().clear();
         if (!events.isEmpty()) {
             // Create cards for each event
             for (EventDTO event : events) {
