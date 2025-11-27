@@ -58,10 +58,18 @@ public class EventController {
 
     // Fetch events for a city
     @GetMapping("/fetch/{city}")
-    public List<EventDTO> fetchEventsFromTicketmaster(@PathVariable String city) {
+    public List<EventDTO> fetchEventsFromTicketmasterCity(@PathVariable String city) {
         System.out.println("Fetching events for city: " + city);
         List<EventDTO> events = eventService.fetchEventsFromTicketmaster(city);
         System.out.println("Found " + events.size() + " events");
         return events;
     }
+
+    @GetMapping("/fetch/keyword/{keyword}")
+    public List<EventDTO> fetchEventsByKeyword(@PathVariable String keyword) {
+    System.out.println("Fetching events for keyword: " + keyword);
+    List<EventDTO> events = eventService.fetchEventsByKeyword(keyword);
+    System.out.println("Found " + events.size() + " events");
+    return events;
+}
 }

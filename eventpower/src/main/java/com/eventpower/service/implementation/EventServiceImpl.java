@@ -115,6 +115,36 @@ public class EventServiceImpl implements EventService {
                 .collect(Collectors.toList());
     }
 
+@Override
+    public List<EventDTO> fetchEventsByKeyword(String keyword) {
+        String url = "https://app.ticketmaster.com/discovery/v2/events?keyword=" + keyword +
+                "&countryCode=FI&apikey=" + apiKey;
+
+        String jsonResponse = apiClient.fetchData(url);
+
+        System.out.println("API Response received");
+
+        // Parse events using your handler
+        List<Event> events = eventDataHandler.parseEventData(jsonResponse);
+
+        System.out.println("Parsed " + events.size() + " events from Ticketmaster");
+
+        // Save all events directly to database
+        List<Event> savedEvents = new ArrayList<>();
+        for (Event event : events) {
+            Event saved = eventRepository.save(event);
+            savedEvents.add(saved);
+        }
+
+        System.out.println("Saved " + savedEvents.size() + " events to database");
+
+        // Convert to DTOs and return
+        return savedEvents.stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+
+
     // Convert EventDTO to Event entity
     private Event convertToEntity(EventDTO dto) {
         Event event = new Event(dto.getName());
