@@ -36,7 +36,7 @@ public class MainView {
     public Parent getView() {
         BorderPane root = new BorderPane();
         VBox sidebar = new VBox(15);
-        SearchBar searchBar = new SearchBar();
+        SearchBar searchBar = new SearchBar(eventApiClient);
 
         // Sidebar setup
         sidebar.setPadding(new Insets(20));
@@ -65,9 +65,23 @@ public class MainView {
         scrollPane.setFitToWidth(true);
         scrollPane.setStyle("-fx-background-color: transparent;");
 
-        // Get suggested events
-        List<EventDTO> events = eventApiClient.getSuggestedEvents();
+        loadEvents(cardsContainer, eventApiClient.getSuggestedEvents());
 
+        searchBar.setOnSearch(results -> {
+            loadEvents(cardsContainer, results);
+        });
+
+        centerPanel.getChildren().add(scrollPane);
+
+        // Add sections to root layout
+        root.setLeft(sidebar);
+        root.setCenter(centerPanel);
+
+        return root;
+    }
+
+    private void loadEvents(VBox cardsContainer, List<EventDTO> events) {
+        cardsContainer.getChildren().clear();
         if (!events.isEmpty()) {
             // Create cards for each event
             for (EventDTO event : events) {
@@ -80,14 +94,6 @@ public class MainView {
             errorLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #666;");
             cardsContainer.getChildren().add(errorLabel);
         }
-
-        centerPanel.getChildren().add(scrollPane);
-
-        // Add sections to root layout
-        root.setLeft(sidebar);
-        root.setCenter(centerPanel);
-
-        return root;
     }
 
     private EventCard createEventCard(EventDTO event) {
