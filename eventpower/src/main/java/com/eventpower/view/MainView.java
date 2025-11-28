@@ -1,5 +1,6 @@
 package com.eventpower.view;
 
+import com.eventpower.dto.EventDTO;
 import com.eventpower.service.EventService;
 import com.eventpower.utils.EventApiClient;
 import javafx.geometry.*;
@@ -33,7 +34,7 @@ public class MainView {
         }
     }
 
-    public Parent getView() {
+    public Parent getMainView() {
         BorderPane root = new BorderPane();
         VBox sidebar = new VBox(15);
         SearchBar searchBar = new SearchBar(eventApiClient);

@@ -1,6 +1,8 @@
 package com.eventpower;
 
 import com.eventpower.EventApplication.StageReadyEvent;
+import com.eventpower.controller.Presenter;
+import com.eventpower.view.EventView;
 import com.eventpower.view.MainView;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -12,19 +14,24 @@ import org.springframework.stereotype.Component;
 public class StageInitializer implements ApplicationListener<StageReadyEvent> {
     private final String applicationTitle;
     private final MainView mainView;
+    private final EventView eventView;
 
     public StageInitializer(@Value("${spring.application.ui.title}") String applicationTitle,
-                            MainView mainView) {
+                            MainView mainView, EventView eventView) {
         this.applicationTitle = applicationTitle;
         this.mainView = mainView;
+        this.eventView = eventView;
+
     }
 
     @Override
     public void onApplicationEvent(StageReadyEvent event) {
         Stage stage = event.getStage();
-        Scene scene = new Scene(mainView.getView(), 800, 600);
-        stage.setScene(scene);
         stage.setTitle(applicationTitle);
+
+        Presenter presenter = new Presenter(stage, mainView, eventView);
+        presenter.initialize();
+
         stage.show();
     }
 }
