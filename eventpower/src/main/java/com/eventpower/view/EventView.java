@@ -94,4 +94,8 @@ public class EventView {
     public void setEvent(EventDTO event) {
         this.event = event;
     }
+
+    public EventDTO getCurrentEvent() {
+        return this.event;
+    }
 }

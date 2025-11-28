@@ -1,6 +1,8 @@
 package com.eventpower.controller;
 
+import com.eventpower.dto.ChargerDTO;
 import com.eventpower.dto.EventDTO;
+import com.eventpower.view.ChargerView;
 import com.eventpower.view.EventView;
 import com.eventpower.view.MainView;
 import javafx.scene.Scene;
@@ -11,11 +13,13 @@ public class Presenter {
     private Scene scene;
     private final MainView mainView;
     private final EventView eventView;
+    private final ChargerView chargerView;
 
-    public Presenter(Stage stage, MainView mainView, EventView eventView) {
+    public Presenter(Stage stage, MainView mainView, EventView eventView, ChargerView chargerView) {
         this.stage = stage;
         this.mainView = mainView;
         this.eventView = eventView;
+        this.chargerView = chargerView;
 
         this.scene = new Scene(mainView.getMainView(), 800, 600);
 
@@ -26,6 +30,9 @@ public class Presenter {
         mainView.setOnEventSelected(this::showEventView);
 
         eventView.setOnBackButton(this::showMainView);
+        eventView.setOnSearchChargers(this::showChargerView);
+
+        chargerView.setOnBackButton(() -> showEventView(eventView.getCurrentEvent()));
 
     }
 
@@ -41,5 +48,10 @@ public class Presenter {
     public void showEventView(EventDTO event) {
         eventView.setEvent(event);
         scene.setRoot(eventView.getEventView());
+    }
+
+    public void showChargerView() {
+        chargerView.setEvent(eventView.getCurrentEvent());
+        scene.setRoot(chargerView.getChargerView());
     }
 }

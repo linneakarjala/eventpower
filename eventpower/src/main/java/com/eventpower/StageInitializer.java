@@ -2,6 +2,7 @@ package com.eventpower;
 
 import com.eventpower.EventApplication.StageReadyEvent;
 import com.eventpower.controller.Presenter;
+import com.eventpower.view.ChargerView;
 import com.eventpower.view.EventView;
 import com.eventpower.view.MainView;
 import javafx.scene.Scene;
@@ -15,12 +16,14 @@ public class StageInitializer implements ApplicationListener<StageReadyEvent> {
     private final String applicationTitle;
     private final MainView mainView;
     private final EventView eventView;
+    private final ChargerView chargerView;
 
     public StageInitializer(@Value("${spring.application.ui.title}") String applicationTitle,
-                            MainView mainView, EventView eventView) {
+                            MainView mainView, EventView eventView, ChargerView chargerView) {
         this.applicationTitle = applicationTitle;
         this.mainView = mainView;
         this.eventView = eventView;
+        this.chargerView = chargerView;
 
     }
 
@@ -29,7 +32,7 @@ public class StageInitializer implements ApplicationListener<StageReadyEvent> {
         Stage stage = event.getStage();
         stage.setTitle(applicationTitle);
 
-        Presenter presenter = new Presenter(stage, mainView, eventView);
+        Presenter presenter = new Presenter(stage, mainView, eventView, chargerView);
         presenter.initialize();
 
         stage.show();
