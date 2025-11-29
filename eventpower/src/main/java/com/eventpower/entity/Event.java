@@ -27,6 +27,8 @@ public class Event {
     private Float latitude;
     private Float longitude;
 
+    private String image;
+
     protected Event() {}
 
     public Event(String name) {
@@ -46,6 +48,7 @@ public class Event {
     public String getExternalLinks() {return externalLinks;}
     public Float getLatitude() {return latitude;}
     public Float getLongitude() {return longitude;}
+    public String getImage() {return image;}
     // setters
     public void setName(String name) {this.name = name;}
     public void setTime(String time) {this.time = time;}
@@ -59,6 +62,6 @@ public class Event {
     public void setExternalLinks(String externalLinks) {this.externalLinks = externalLinks;}
     public void setLatitude(Float latitude) {this.latitude = latitude;}
     public void setLongitude(Float longitude) {this.longitude = longitude;}
-
+    public void setImage(String image) {this.image = image;}
 
 }

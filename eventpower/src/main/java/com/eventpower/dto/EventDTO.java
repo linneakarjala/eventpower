@@ -20,6 +20,7 @@ public class EventDTO {
     private String externalLinks;
     private Float latitude;
     private Float longitude;
+    private String image;
 
     // default constructor
     public EventDTO() {}
@@ -36,7 +37,8 @@ public class EventDTO {
         String eventURL,
         String externalLinks,
         float latitude,
-        float longitude
+        float longitude,
+        String image
     ) {
         this.name = name;
         this.time = time;
@@ -50,9 +52,10 @@ public class EventDTO {
         this.externalLinks = externalLinks;
         this.latitude = latitude;
         this.longitude = longitude;
+        this.image = image;
     }
 
-    public EventDTO(Long id, String name, String time, String country, String city, String segment, String genre, String priceRange, String description, String eventURL, String externalLinks, Float latitude, Float longitude) {
+    public EventDTO(Long id, String name, String time, String country, String city, String segment, String genre, String priceRange, String description, String eventURL, String externalLinks, Float latitude, Float longitude, String image) {
         this.id = id;
         this.name = name;
         this.time = time;
@@ -66,6 +69,7 @@ public class EventDTO {
         this.externalLinks = externalLinks;
         this.latitude = latitude;
         this.longitude = longitude;
+        this.image = image;
     }
 
     // getters
@@ -82,5 +86,6 @@ public class EventDTO {
     public String getExternalLinks() {return externalLinks;}
     public Float getLatitude() {return latitude;}
     public Float getLongitude() {return longitude;}
+    public String getImage() {return image;}
 
 }
