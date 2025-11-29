@@ -5,6 +5,8 @@ import com.eventpower.dto.EventDTO;
 import com.eventpower.utils.ChargerApiClient;
 
 import javafx.beans.property.ReadOnlyObjectProperty;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.*;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -48,6 +50,7 @@ public class ChargerView {
     private ChargerApiClient chargerApiClient;
     private EventDTO event;
     private MapPoint mapPoint;
+    private Float selectedDistance;
 
     public ChargerView(ChargerApiClient chargerApiClient) {
         this.chargerApiClient = chargerApiClient;
@@ -114,10 +117,53 @@ public class ChargerView {
         rightPanel.getChildren().add(mapbox);
         rightPanel.setPrefWidth(600);
 
+        MenuButton m = new MenuButton("Select Distance");
+        MenuItem m1 = new MenuItem("0.5");
+        MenuItem m2 = new MenuItem("1.0");
+        MenuItem m3 = new MenuItem("1.5");
+        MenuItem m4 = new MenuItem("2.0");
+        MenuItem m5 = new MenuItem("2.5");
+        MenuItem m6 = new MenuItem("3.0");
+
+        m.getItems().add(m1);
+        m.getItems().add(m2);
+        m.getItems().add(m3);
+        m.getItems().add(m4);
+        m.getItems().add(m5);
+        m.getItems().add(m6);
+
         // Event cards container with ScrollPane
         VBox cardsContainer = new VBox();
         cardsContainer.setSpacing(12);
         cardsContainer.setPadding(new Insets(20));
+
+        // label to display the selected menuitem
+        Label distanceLabel = new Label("default menuitem selected");
+
+        // create action event
+        EventHandler<ActionEvent> menuEvent = new EventHandler<ActionEvent>() {
+            public void handle(ActionEvent e)
+            {
+                String distanceText = ((MenuItem)e.getSource()).getText();
+                selectedDistance = Float.parseFloat(distanceText);
+                distanceLabel.setText(distanceText + " km selected");
+
+                List<ChargerDTO> chargers = chargerApiClient.fetchChargersByDistance(event.getId(), selectedDistance);
+                loadChargers(cardsContainer, chargers);
+            }
+        };
+
+        // Add action events to the menuitems
+        m1.setOnAction(menuEvent);
+        m2.setOnAction(menuEvent);
+        m3.setOnAction(menuEvent);
+        m4.setOnAction(menuEvent);
+        m5.setOnAction(menuEvent);
+        m6.setOnAction(menuEvent);
+
+        centerPanel.getChildren().addAll(distanceLabel, m);
+
+
         ScrollPane scrollPane = new ScrollPane(cardsContainer);
         scrollPane.setFitToWidth(true);
         scrollPane.setStyle("-fx-background-color: transparent;");

@@ -21,4 +21,13 @@ public class ChargerApiClient {
                 new ParameterizedTypeReference<List<ChargerDTO>>() {}
         ).getBody();
     }
+
+    public List<ChargerDTO> fetchChargersByDistance(Long eventId, Float distance) {
+        return restTemplate.exchange(
+                baseUrl + "/fetch/" + eventId + "/distance/" + distance,
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<List<ChargerDTO>>() {}
+        ).getBody();
+    }
 }
