@@ -51,6 +51,7 @@ public class ChargerView {
     private EventDTO event;
     private MapPoint mapPoint;
     private Float selectedDistance;
+    private PoiLayer poiLayer;
 
     public ChargerView(ChargerApiClient chargerApiClient) {
         this.chargerApiClient = chargerApiClient;
@@ -85,7 +86,16 @@ public class ChargerView {
         mapView.setPrefSize(600, 650);
         VBox.setVgrow(mapView, Priority.ALWAYS);
 
-        mapView.setZoom(5);
+        // If we have an event with coordinates, center the map there and zoom in.
+        if (this.event != null && this.event.getLatitude() != null && this.event.getLongitude() != null) {
+            MapPoint eventPoint = new MapPoint(this.event.getLatitude(), this.event.getLongitude());
+            mapView.setCenter(eventPoint);
+            mapView.setZoom(13);
+        } else {
+            mapView.setZoom(5);
+        }
+
+        // Add the layer that shows the current position / POIs
         mapView.addLayer(positionLayer());
         mapbox.setPrefSize(600.d, 650.d);
         mapbox.setMinSize(600, 650);
@@ -190,6 +200,8 @@ public class ChargerView {
 
         return root;
     }
+
+
     private void loadChargers(VBox cardsContainer, List<ChargerDTO> chargers) {
         cardsContainer.getChildren().clear();
         if (!chargers.isEmpty()) {
@@ -197,6 +209,18 @@ public class ChargerView {
             for (ChargerDTO charger : chargers) {
                 ChargerCard chargerCard = createChargerCard(charger);
                 cardsContainer.getChildren().add(chargerCard);
+            }
+            // Add markers for each charger to the map (if layer available)
+            if (poiLayer != null) {
+                for (ChargerDTO charger : chargers) {
+                    try {
+                        MapPoint p = new MapPoint(charger.getLatitude(), charger.getLongitude());
+                        Circle icon = new Circle(6, Color.DODGERBLUE);
+                        poiLayer.addPoint(p, icon);
+                    } catch (Exception ex) {
+                        // ignore malformed coordinates
+                    }
+                }
             }
         } else {
             // Show error message in UI
@@ -206,6 +230,7 @@ public class ChargerView {
         }
     }
 
+    
     private ChargerCard createChargerCard(ChargerDTO charger) {
         ChargerCard card = new ChargerCard(charger);
 
@@ -213,6 +238,7 @@ public class ChargerView {
 
         return card;
     }
+
 
     private MapLayer positionLayer() {
         return Services.get(PositionService.class)
@@ -227,7 +253,23 @@ public class ChargerView {
                     mapPoint = new MapPoint(position.getLatitude(), position.getLongitude());
 
                     PoiLayer answer = new PoiLayer();
-                    answer.addPoint(mapPoint, new Circle(7, Color.RED));
+                    // store reference so we can add charger markers later
+                    this.poiLayer = answer;
+                    Circle positionIcon = new Circle(7, Color.RED);
+                    positionIcon.setUserData("position");
+                    answer.addPoint(mapPoint, positionIcon);
+
+                    // If we have an event, add a distinct event pin (green)
+                    if (this.event != null && this.event.getLatitude() != null && this.event.getLongitude() != null) {
+                        try {
+                            MapPoint eventPoint = new MapPoint(this.event.getLatitude(), this.event.getLongitude());
+                            Circle eventIcon = new Circle(10, Color.RED);
+                            eventIcon.setUserData("event");
+                            answer.addPoint(eventPoint, eventIcon);
+                        } catch (Exception ex) {
+                            // ignore invalid coordinates
+                        }
+                    }
 
                     positionProperty.addListener(e -> {
                         Position pos = positionProperty.get();
@@ -237,8 +279,22 @@ public class ChargerView {
                 })
                 .orElseGet(() -> {
                     PoiLayer answer = new PoiLayer();
+                    this.poiLayer = answer;
                     mapPoint = new MapPoint(50., 4.);
-                    answer.addPoint(mapPoint, new Circle(7, Color.RED));
+                    Circle positionIcon = new Circle(7, Color.RED);
+                    positionIcon.setUserData("position");
+                    answer.addPoint(mapPoint, positionIcon);
+                    // add event pin if available
+                    if (this.event != null && this.event.getLatitude() != null && this.event.getLongitude() != null) {
+                        try {
+                            MapPoint eventPoint = new MapPoint(this.event.getLatitude(), this.event.getLongitude());
+                            Circle eventIcon = new Circle(10, Color.RED);
+                            eventIcon.setUserData("event");
+                            answer.addPoint(eventPoint, eventIcon);
+                        } catch (Exception ex) {
+                            // ignore invalid coordinates
+                        }
+                    }
                     return answer;
                 });
     }
