@@ -83,7 +83,7 @@ public class ChargerServiceImpl implements ChargerService {
                 "&latitude=" + event.getLatitude() +
                 "&longitude=" + event.getLongitude() +
                 "&distanceunit=km" +
-                "&distance=10" +
+                "&distance=0.5" +
                 "&levelid=" +
                 "&compact=false";
 
@@ -126,7 +126,7 @@ public class ChargerServiceImpl implements ChargerService {
 
         String url = "https://api.openchargemap.io/v3/poi/?output=json" +
                 "&countrycode=FI" +
-                "&maxresults=100" +
+                "&maxresults=10" +
                 "&key=" + apiKey +
                 "&latitude=" + event.getLatitude() +
                 "&longitude=" + event.getLongitude() +
