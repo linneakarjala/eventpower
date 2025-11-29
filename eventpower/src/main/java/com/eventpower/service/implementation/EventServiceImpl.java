@@ -4,6 +4,8 @@ import com.eventpower.dto.EventDTO;
 import com.eventpower.entity.Event;
 import com.eventpower.repository.EventRepository;
 import com.eventpower.service.EventService;
+import com.eventpower.service.EventEntityMapper;
+import com.eventpower.service.EventMapper;
 import com.eventpower.utils.ApiClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -47,7 +49,8 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public EventDTO saveEvent(EventDTO eventDTO) {
-        Event event = convertToEntity(eventDTO);
+        EventEntityMapper eventEntityMapper = new EventEntityMapper();
+        Event event = eventEntityMapper.apply(eventDTO);
         Event savedEvent = eventRepository.save(event);
         return convertToDTO(savedEvent);
     }
@@ -110,8 +113,9 @@ public class EventServiceImpl implements EventService {
         System.out.println("Saved " + savedEvents.size() + " events to database");
 
         // Convert to DTOs and return
+        EventMapper eventMapper = new EventMapper();
         return savedEvents.stream()
-                .map(this::convertToDTO)
+                .map(eventMapper)
                 .collect(Collectors.toList());
     }
 
