@@ -5,6 +5,7 @@ import com.eventpower.dto.EventDTO;
 import com.eventpower.view.ChargerView;
 import com.eventpower.view.EventView;
 import com.eventpower.view.MainView;
+import javafx.application.HostServices;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
@@ -14,12 +15,16 @@ public class Presenter {
     private final MainView mainView;
     private final EventView eventView;
     private final ChargerView chargerView;
+    private HostServices hostServices;
 
-    public Presenter(Stage stage, MainView mainView, EventView eventView, ChargerView chargerView) {
+    public Presenter(Stage stage, MainView mainView, EventView eventView, ChargerView chargerView, HostServices hostServices) {
         this.stage = stage;
         this.mainView = mainView;
         this.eventView = eventView;
         this.chargerView = chargerView;
+        this.hostServices = hostServices;
+
+        this.eventView.setHostServices(hostServices);
 
         this.scene = new Scene(mainView.getMainView(), 800, 600);
 

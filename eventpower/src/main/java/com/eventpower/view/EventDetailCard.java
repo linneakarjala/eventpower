@@ -1,8 +1,12 @@
 package com.eventpower.view;
 
 import com.eventpower.dto.EventDTO;
+import javafx.application.HostServices;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -12,7 +16,9 @@ import javafx.scene.image.ImageView;
 
 public class EventDetailCard extends VBox {
 
-    public EventDetailCard(EventDTO event) {
+    public EventDetailCard(EventDTO event, HostServices hostServices) {
+
+
 
         this.setSpacing(12);
         this.setPadding(new Insets(15));
@@ -58,7 +64,7 @@ public class EventDetailCard extends VBox {
         descriptionLabel.setWrapText(true);
         descriptionLabel.setMaxWidth(250);
 
-        Label ticketMasterURLLabel = new Label(ticketMasterURL);
+        Hyperlink ticketMasterURLLabel = new Hyperlink(ticketMasterURL);
         ticketMasterURLLabel.setFont(Font.font("System", FontWeight.BOLD, 15));
         ticketMasterURLLabel.setStyle("-fx-text-fill: #212121;");
         ticketMasterURLLabel.setWrapText(true);
@@ -72,5 +78,12 @@ public class EventDetailCard extends VBox {
         imageView.setSmooth(true);
 
         this.getChildren().addAll(nameLabel, dateLabel, imageView, priceLabel, descriptionLabel, ticketMasterURLLabel);
+
+        ticketMasterURLLabel.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent e) {
+                hostServices.showDocument(ticketMasterURL);
+            }
+        });
     }
 }
