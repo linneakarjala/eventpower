@@ -21,5 +21,6 @@ public class EventMapper implements Function<Event, EventDTO> {
             event.getExternalLinks(),
             event.getLatitude(),
             event.getLongitude());
+            event.getImage();
     }
 }

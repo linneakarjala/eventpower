@@ -7,6 +7,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class EventDetailCard extends VBox {
 
@@ -62,6 +64,13 @@ public class EventDetailCard extends VBox {
         ticketMasterURLLabel.setWrapText(true);
         ticketMasterURLLabel.setMaxWidth(250);
 
-        this.getChildren().addAll(nameLabel, dateLabel, priceLabel, descriptionLabel, ticketMasterURLLabel);
+        ImageView imageView = new ImageView();
+        imageView.setFitHeight ( 500 );
+        imageView.setFitWidth ( 500 );
+        imageView.setImage(new Image (event.getImage()));
+        imageView.setPreserveRatio(true);
+        imageView.setSmooth(true);
+
+        this.getChildren().addAll(nameLabel, dateLabel, imageView, priceLabel, descriptionLabel, ticketMasterURLLabel);
     }
 }
