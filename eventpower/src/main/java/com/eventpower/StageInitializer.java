@@ -5,7 +5,7 @@ import com.eventpower.controller.Presenter;
 import com.eventpower.view.ChargerView;
 import com.eventpower.view.EventView;
 import com.eventpower.view.MainView;
-import javafx.scene.Scene;
+import javafx.application.HostServices;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationListener;
@@ -24,7 +24,6 @@ public class StageInitializer implements ApplicationListener<StageReadyEvent> {
         this.mainView = mainView;
         this.eventView = eventView;
         this.chargerView = chargerView;
-
     }
 
     @Override
@@ -32,7 +31,9 @@ public class StageInitializer implements ApplicationListener<StageReadyEvent> {
         Stage stage = event.getStage();
         stage.setTitle(applicationTitle);
 
-        Presenter presenter = new Presenter(stage, mainView, eventView, chargerView);
+        HostServices hostServices = event.getHostServices();
+
+        Presenter presenter = new Presenter(stage, mainView, eventView, chargerView, hostServices);
         presenter.initialize();
 
         stage.show();

@@ -2,6 +2,7 @@ package com.eventpower;
 
 import com.eventpower.service.EventService;
 import javafx.application.Application;
+import javafx.application.HostServices;
 import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.springframework.boot.builder.SpringApplicationBuilder;
@@ -19,7 +20,7 @@ public class EventApplication extends Application {
 
     @Override
     public void start(Stage stage) {
-        applicationContext.publishEvent(new StageReadyEvent(stage));
+        applicationContext.publishEvent(new StageReadyEvent(stage, getHostServices()));
     }
 
     @Override
@@ -29,12 +30,19 @@ public class EventApplication extends Application {
     }
 
     static class StageReadyEvent extends ApplicationEvent {
-        public StageReadyEvent(Stage stage) {
+        private final HostServices hostServices;
+
+        public StageReadyEvent(Stage stage, HostServices hostServices) {
             super(stage);
+            this.hostServices = hostServices;
         }
 
         public Stage getStage() {
             return ((Stage) getSource());
+        }
+
+        public HostServices getHostServices() {
+            return hostServices;
         }
     }
 }

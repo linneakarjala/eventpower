@@ -1,16 +1,14 @@
 package com.eventpower.view;
 
 import com.eventpower.dto.EventDTO;
-import javafx.application.Application;
+import javafx.application.HostServices;
 import javafx.geometry.*;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -18,6 +16,11 @@ public class EventView {
     private ViewCallback onBackButton = null;
     private ViewCallback onSearchChargers = null;
     private EventDTO event;
+    private HostServices hostServices;
+
+    public void setHostServices(HostServices hostServices) {
+        this.hostServices = hostServices;
+    }
 
     public void setOnBackButton(ViewCallback callback) {
         this.onBackButton = callback;
@@ -71,7 +74,7 @@ public class EventView {
 
         centerPanel.getChildren().add(scrollPane);
 
-        EventDetailCard eventCard = new EventDetailCard(this.event);
+        EventDetailCard eventCard = new EventDetailCard(this.event, this.hostServices);
         cardsContainer.getChildren().add(eventCard);
 
         // Back button
