@@ -22,8 +22,8 @@ public class EventDetailCard extends VBox {
                 "-fx-background-radius: 8; ");
         this.setPrefWidth(930);
         this.setMaxWidth(930);
-        this.setPrefHeight(930);
-        this.setMaxHeight(930);
+        this.setPrefHeight(600);
+        this.setMaxHeight(600);
 
         // Extract only what you need
         String eventName = event.getName();
