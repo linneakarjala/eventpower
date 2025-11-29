@@ -26,7 +26,7 @@ public class Presenter {
 
         this.eventView.setHostServices(hostServices);
 
-        this.scene = new Scene(mainView.getMainView(), 800, 600);
+        this.scene = new Scene(mainView.getMainView(), 1500, 750);
 
         setupCallbacks();
     }
