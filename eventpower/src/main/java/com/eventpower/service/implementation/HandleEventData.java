@@ -53,7 +53,7 @@ public class HandleEventData {
                 JSONArray eventImages = eventObj.optJSONArray("images");
                 JSONObject eventImage = eventImages.getJSONObject(0);
                 String imageUrl = eventImage.optString("url"); 
-                event.setEventImage(imageUrl);
+                event.setImage(imageUrl);
                 // Time info from dates.start
                 JSONObject dates = eventObj.optJSONObject("dates");
                 if (dates != null) {

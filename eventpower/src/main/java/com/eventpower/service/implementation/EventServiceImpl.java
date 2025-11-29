@@ -163,6 +163,7 @@ public class EventServiceImpl implements EventService {
         event.setExternalLinks(dto.getExternalLinks());
         event.setLatitude(dto.getLatitude());
         event.setLongitude(dto.getLongitude());
+        event.setImage(dto.getImage());
         return event;
     }
 
@@ -181,7 +182,8 @@ public class EventServiceImpl implements EventService {
                 entity.getEventURL(),
                 entity.getExternalLinks(),
                 entity.getLatitude(),
-                entity.getLongitude()
+                entity.getLongitude(),
+                entity.getImage()
         );
     }
 }
