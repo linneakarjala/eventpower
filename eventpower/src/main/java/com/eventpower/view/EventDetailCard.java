@@ -85,7 +85,5 @@ public class EventDetailCard extends VBox {
                 hostServices.showDocument(ticketMasterURL);
             }
         });
-
-        this.getChildren().addAll(nameLabel, dateLabel, priceLabel, descriptionLabel, ticketMasterURLLabel);
     }
 }
