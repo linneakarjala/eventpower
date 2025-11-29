@@ -54,6 +54,25 @@ public class PoiLayer extends MapLayer {
         this.markDirty();
     }
 
+    public void removePointsByUserData(String... excludeUserData) {
+        // Remove points whose nodes don't have any of the excluded userData values
+        points.removeIf(pair -> {
+            Node icon = pair.getValue();
+            Object userData = icon.getUserData();
+            for (String exclude : excludeUserData) {
+                if (exclude != null && exclude.equals(userData)) {
+                    return false; // Keep this point
+                }
+            }
+            return true; // Remove this point
+        });
+        this.getChildren().clear();
+        for (Pair<MapPoint, Node> pair : points) {
+            this.getChildren().add(pair.getValue());
+        }
+        this.markDirty();
+    }
+
     @Override
     protected void layoutLayer() {
         for (Pair<MapPoint, Node> candidate : points) {

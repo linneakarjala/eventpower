@@ -204,6 +204,9 @@ public class ChargerView {
 
     private void loadChargers(VBox cardsContainer, List<ChargerDTO> chargers) {
         cardsContainer.getChildren().clear();
+        // Remove old charger markers from map before adding new ones
+        removeChargerMarkers();
+
         if (!chargers.isEmpty()) {
             // Create cards for each event
             for (ChargerDTO charger : chargers) {
@@ -231,6 +234,13 @@ public class ChargerView {
     }
 
     
+    private void removeChargerMarkers() {
+        if (poiLayer != null) {
+            // Remove all charger markers but keep position and event markers
+            poiLayer.removePointsByUserData("position", "event");
+        }
+    }
+
     private ChargerCard createChargerCard(ChargerDTO charger) {
         ChargerCard card = new ChargerCard(charger);
 
