@@ -65,8 +65,8 @@ public class EventDetailCard extends VBox {
         ticketMasterURLLabel.setMaxWidth(250);
 
         ImageView imageView = new ImageView();
-        imageView.setFitHeight ( 250 );
-        imageView.setFitWidth ( 250 );
+        imageView.setFitHeight ( 500 );
+        imageView.setFitWidth ( 500 );
         imageView.setImage(new Image (event.getImage()));
         imageView.setPreserveRatio(true);
         imageView.setSmooth(true);
