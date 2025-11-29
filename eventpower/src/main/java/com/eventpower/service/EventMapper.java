@@ -8,6 +8,7 @@ public class EventMapper implements Function<Event, EventDTO> {
     @Override
     public EventDTO apply(Event event) {
         return new EventDTO(
+            event.getId(),
             event.getName(),
             event.getTime(),
             event.getCountry(),

@@ -33,6 +33,7 @@ public class Event {
         this.name = name;
     }
     // getters
+    public Long getId() {return id;}
     public String getName() {return name;}
     public String getTime() {return time;}
     public String getCountry() {return country;}

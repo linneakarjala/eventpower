@@ -169,6 +169,7 @@ public class EventServiceImpl implements EventService {
     // Convert Event entity to EventDTO
     private EventDTO convertToDTO(Event entity) {
         return new EventDTO(
+                entity.getId(),
                 entity.getName(),
                 entity.getTime(),
                 entity.getCountry(),
