@@ -49,10 +49,19 @@ public class ChargerController {
 
     // Fetch chargers for an event
     @GetMapping("/fetch/{eventId}")
-    public List<ChargerDTO> fetchEventsFromTicketmaster(@PathVariable Long eventId) {
+    public List<ChargerDTO> fetchChargersFromOpenChargeMap(@PathVariable Long eventId) {
         System.out.println("Fetching chargers for event: " + eventId);
         List<ChargerDTO> chargers = chargerService.fetchChargersFromOpenChargeMap(eventId);
         System.out.println("Found " + chargers.size() + " chargers");
+        return chargers;
+    }
+
+    // Fetch chargers for an event by distance
+    @GetMapping("/fetch/{eventId}/distance/{distance}")
+    public List<ChargerDTO> fetchChargersByDistance(@PathVariable Long eventId, @PathVariable Float distance) {
+        System.out.println("Fetching chargers for event: " + eventId);
+        List<ChargerDTO> chargers = chargerService.fetchChargersByDistance(eventId, distance);
+        System.out.println("Found " + chargers.size() + " chargers in distance " + distance);
         return chargers;
     }
 }

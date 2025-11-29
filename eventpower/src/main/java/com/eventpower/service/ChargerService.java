@@ -13,4 +13,5 @@ public interface ChargerService {
     void deleteCharger(Long id);
 
     List<ChargerDTO> fetchChargersFromOpenChargeMap(Long eventId);
+    List<ChargerDTO> fetchChargersByDistance(Long eventId, Float distance);
 }
