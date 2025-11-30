@@ -189,7 +189,7 @@ public class ChargerView {
 
         // initialize event location error label (will be added to cards container by loadChargers)
         eventLocationErrorLabel = new Label();
-        eventLocationErrorLabel.setFont(Font.font("System", FontWeight.NORMAL, 13));
+        eventLocationErrorLabel.setFont(Font.font("System", FontWeight.NORMAL, 16));
         eventLocationErrorLabel.setStyle("-fx-text-fill: #b00020;");
         if (this.event != null && !isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
             eventLocationErrorLabel.setText("Invalid event location — map is not centered.");

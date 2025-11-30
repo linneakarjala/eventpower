@@ -56,7 +56,7 @@ public class EventCard extends VBox {
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         favoriteButton = new Button(isFavorite ? "★" : "☆");
-        favoriteButton.setFont(Font.font("System", 32));
+        favoriteButton.setFont(Font.font("System", 25));
         favoriteButton.setStyle("-fx-background-color: transparent; ");
 
         favoriteButton.setOnMouseEntered(e ->
