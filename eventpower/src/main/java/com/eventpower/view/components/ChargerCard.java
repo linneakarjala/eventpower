@@ -1,4 +1,4 @@
-package com.eventpower.view;
+package com.eventpower.view.components;
 
 import java.util.List;
 

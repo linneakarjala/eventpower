@@ -1,4 +1,4 @@
-package com.eventpower.view;
+package com.eventpower.view.components;
 
 /*
  * Copyright (c) 2016, 2023, Gluon

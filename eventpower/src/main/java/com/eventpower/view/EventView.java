@@ -1,6 +1,8 @@
 package com.eventpower.view;
 
 import com.eventpower.dto.EventDTO;
+import com.eventpower.view.components.EventDetailCard;
+import com.eventpower.view.interfaces.ViewCallback;
 import javafx.application.HostServices;
 import javafx.geometry.*;
 import javafx.scene.Parent;
