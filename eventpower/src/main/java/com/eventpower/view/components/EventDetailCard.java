@@ -9,6 +9,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.image.Image;
@@ -71,13 +72,25 @@ public class EventDetailCard extends VBox {
         ticketMasterURLLabel.setMaxWidth(250);
 
         ImageView imageView = new ImageView();
-        imageView.setFitHeight ( 500 );
-        imageView.setFitWidth ( 500 );
-        imageView.setImage(new Image (event.getImage()));
-        imageView.setPreserveRatio(true);
+        imageView.setFitHeight(400);
+        imageView.setFitWidth(400);
+        imageView.setImage(new Image(event.getImage()));
+        imageView.setPreserveRatio(false);
         imageView.setSmooth(true);
 
-        this.getChildren().addAll(nameLabel, dateLabel, imageView, priceLabel, descriptionLabel, ticketMasterURLLabel);
+        // Wrap ImageView in StackPane to properly clip all corners
+        StackPane imageContainer = new StackPane(imageView);
+        imageContainer.setPrefSize(400, 400);
+        imageContainer.setMaxSize(400, 400);
+        imageContainer.setStyle("-fx-border-radius: 15; " + "-fx-background-radius: 15; ");
+        
+        // Apply rounded clipping to the container
+        javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle(400, 400);
+        clip.setArcWidth(16);
+        clip.setArcHeight(16);
+        imageContainer.setClip(clip);
+
+        this.getChildren().addAll(nameLabel, dateLabel, imageContainer, priceLabel, descriptionLabel, ticketMasterURLLabel);
 
         ticketMasterURLLabel.setOnAction(new EventHandler<ActionEvent>() {
             @Override

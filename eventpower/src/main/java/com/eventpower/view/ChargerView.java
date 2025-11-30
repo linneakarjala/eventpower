@@ -101,6 +101,12 @@ public class ChargerView {
         mapView.addLayer(positionLayer());
         mapbox.setPrefSize(600.d, 650.d);
         mapbox.setMinSize(600, 650);
+        // Round the map container corners using a clipped Rectangle
+        mapbox.setStyle("-fx-border-radius: 8; -fx-background-radius: 8;");
+        javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle(600, 650);
+        clip.setArcWidth(16);
+        clip.setArcHeight(16);
+        mapbox.setClip(clip);
 
 
         // Sidebar setup
