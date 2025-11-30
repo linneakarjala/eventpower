@@ -26,6 +26,12 @@ public class EventController {
         return eventService.getAllEvents();
     }
 
+    // Get favorite events from database
+    @GetMapping("/favorites")
+    public List<EventDTO> getFavoriteEvents() {
+        return eventService.getFavoriteEvents();
+    }
+
     // Suggest events
     @GetMapping("/suggest")
     public List<EventDTO> suggestEvents() {
@@ -47,6 +53,13 @@ public class EventController {
     @PostMapping
     public EventDTO createEvent(@RequestBody EventDTO eventDTO) {
         return eventService.saveEvent(eventDTO);
+    }
+
+    @PostMapping("/favorite/{id}")
+    public ResponseEntity<EventDTO> favoriteEvent(@PathVariable Long id) {
+        Optional<EventDTO> event = eventService.favoriteEvent(id);
+        return event.map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     // Delete event

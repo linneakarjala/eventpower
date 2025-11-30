@@ -9,6 +9,7 @@ public class Event {
     private Long id;
 
     private String name;
+    private Boolean isFavorite = false;
     private String time;
     private String country;
     private String city;
@@ -37,6 +38,7 @@ public class Event {
     // getters
     public Long getId() {return id;}
     public String getName() {return name;}
+    public Boolean getIsFavorite() {return isFavorite;}
     public String getTime() {return time;}
     public String getCountry() {return country;}
     public String getCity() {return city;}
@@ -51,6 +53,7 @@ public class Event {
     public String getImage() {return image;}
     // setters
     public void setName(String name) {this.name = name;}
+    public void setFavorite(Boolean isFavorite) {  this.isFavorite = isFavorite;}
     public void setTime(String time) {this.time = time;}
     public void setCity(String city) {this.city = city;}
     public void setCountry(String country) {this.country = country;}

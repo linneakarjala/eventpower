@@ -3,6 +3,7 @@ package com.eventpower.service.implementation;
 import com.eventpower.dto.EventDTO;
 import com.eventpower.entity.Event;
 import com.eventpower.repository.EventRepository;
+import com.eventpower.repository.FavoriteEventRepository;
 import com.eventpower.service.EventService;
 import com.eventpower.service.EventEntityMapper;
 import com.eventpower.service.EventMapper;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 public class EventServiceImpl implements EventService {
 
     private final EventRepository eventRepository;
+    private final FavoriteEventRepository favoriteEventRepository;
     private final ApiClient apiClient;
     private final HandleEventData eventDataHandler;
 
@@ -27,8 +29,9 @@ public class EventServiceImpl implements EventService {
     private String apiKey;
 
     @Autowired
-    public EventServiceImpl(EventRepository eventRepository, ApiClient apiClient) {
+    public EventServiceImpl(EventRepository eventRepository, FavoriteEventRepository favoriteEventRepository, ApiClient apiClient) {
         this.eventRepository = eventRepository;
+        this.favoriteEventRepository = favoriteEventRepository;
         this.apiClient = apiClient;
         this.eventDataHandler = new HandleEventData();
     }
@@ -36,6 +39,14 @@ public class EventServiceImpl implements EventService {
     @Override
     public List<EventDTO> getAllEvents() {
         List<Event> events = (List<Event>) eventRepository.findAll();
+        return events.stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<EventDTO> getFavoriteEvents() {
+        List<Event> events = favoriteEventRepository.findByIsFavoriteTrue();
         return events.stream()
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
@@ -53,6 +64,18 @@ public class EventServiceImpl implements EventService {
         Event event = eventEntityMapper.apply(eventDTO);
         Event savedEvent = eventRepository.save(event);
         return convertToDTO(savedEvent);
+    }
+
+    @Override
+    public Optional<EventDTO> favoriteEvent(Long id) {
+        Optional<Event> eventOpt = eventRepository.findById(id);
+        if (eventOpt.isPresent()) {
+            Event event = eventOpt.get();
+            event.setFavorite(!event.getIsFavorite());
+            Event saved = favoriteEventRepository.save(event);
+            return Optional.of(convertToDTO(saved));
+        }
+        return Optional.empty();
     }
 
     @Override
@@ -150,28 +173,11 @@ public class EventServiceImpl implements EventService {
 
 
     // Convert EventDTO to Event entity
-    private Event convertToEntity(EventDTO dto) {
-        Event event = new Event(dto.getName());
-        event.setTime(dto.getTime());
-        event.setCountry(dto.getCountry());
-        event.setCity(dto.getCity());
-        event.setSegment(dto.getSegment());
-        event.setGenre(dto.getGenre());
-        event.setPriceRange(dto.getPriceRange());
-        event.setDescription(dto.getDescription());
-        event.setEventUrl(dto.getEventURL());
-        event.setExternalLinks(dto.getExternalLinks());
-        event.setLatitude(dto.getLatitude());
-        event.setLongitude(dto.getLongitude());
-        event.setImage(dto.getImage());
-        return event;
-    }
-
-    // Convert Event entity to EventDTO
     private EventDTO convertToDTO(Event entity) {
         return new EventDTO(
                 entity.getId(),
                 entity.getName(),
+                entity.getIsFavorite(),
                 entity.getTime(),
                 entity.getCountry(),
                 entity.getCity(),
@@ -185,5 +191,24 @@ public class EventServiceImpl implements EventService {
                 entity.getLongitude(),
                 entity.getImage()
         );
+    }
+
+    // Convert Event entity to EventDTO
+    private Event convertToEntity(EventDTO dto) {
+        Event event = new Event(dto.getName());
+        event.setFavorite(dto.getIsFavorite() != null ? dto.getIsFavorite() : false);
+        event.setTime(dto.getTime());
+        event.setCountry(dto.getCountry());
+        event.setCity(dto.getCity());
+        event.setSegment(dto.getSegment());
+        event.setGenre(dto.getGenre());
+        event.setPriceRange(dto.getPriceRange());
+        event.setDescription(dto.getDescription());
+        event.setEventUrl(dto.getEventURL());
+        event.setExternalLinks(dto.getExternalLinks());
+        event.setLatitude(dto.getLatitude());
+        event.setLongitude(dto.getLongitude());
+        event.setImage(dto.getImage());
+        return event;
     }
 }

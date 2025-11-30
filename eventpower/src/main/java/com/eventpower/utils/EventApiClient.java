@@ -43,4 +43,21 @@ public class EventApiClient {
                 new ParameterizedTypeReference<List<EventDTO>>() {}
         ).getBody();
     }
+
+    public List<EventDTO> getFavoriteEvents() {
+        return restTemplate.exchange(
+                baseUrl + "/favorites",
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<List<EventDTO>>() {}
+        ).getBody();
+    }
+
+    public void favoriteEvent(Long eventId) {
+        restTemplate.postForObject(
+                baseUrl + "/favorite/" + eventId,
+                null,
+                EventDTO.class
+        );
+    }
 }
