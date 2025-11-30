@@ -1,8 +1,11 @@
 package com.eventpower.view;
 
 import com.eventpower.dto.EventDTO;
-import com.eventpower.service.EventService;
 import com.eventpower.utils.EventApiClient;
+import com.eventpower.view.components.EventCard;
+import com.eventpower.view.components.FavoriteEventCard;
+import com.eventpower.view.components.SearchBar;
+import com.eventpower.view.interfaces.EventCallback;
 import javafx.geometry.*;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -11,8 +14,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import org.springframework.stereotype.Component;
-import com.eventpower.dto.EventDTO;
-import java.util.ArrayList;
+
 import java.util.List;
 
 @Component

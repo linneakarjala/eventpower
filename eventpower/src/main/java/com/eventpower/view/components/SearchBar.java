@@ -1,8 +1,7 @@
-package com.eventpower.view;
+package com.eventpower.view.components;
 
 import com.eventpower.dto.EventDTO;
 import com.eventpower.utils.EventApiClient;
-import javafx.event.ActionEvent;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;

@@ -4,6 +4,10 @@ import com.eventpower.dto.ChargerDTO;
 import com.eventpower.dto.EventDTO;
 import com.eventpower.utils.ChargerApiClient;
 
+import com.eventpower.view.components.ChargerCard;
+import com.eventpower.view.components.PoiLayer;
+import com.eventpower.view.interfaces.ChargerCallback;
+import com.eventpower.view.interfaces.ViewCallback;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
