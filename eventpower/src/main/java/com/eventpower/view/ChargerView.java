@@ -20,26 +20,11 @@ import org.springframework.stereotype.Component;
 // Mapbox imports
 import com.gluonhq.attach.position.Position;
 import com.gluonhq.attach.position.PositionService;
-import com.gluonhq.attach.util.Platform;
 import com.gluonhq.attach.util.Services;
 import com.gluonhq.maps.MapLayer;
 import com.gluonhq.maps.MapPoint;
 import com.gluonhq.maps.MapView;
-import javafx.application.Application;
-import javafx.beans.property.ReadOnlyObjectProperty;
-import javafx.scene.Group;
-import javafx.scene.Scene;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import javafx.stage.Screen;
-import javafx.stage.Stage;
-
-import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.LogManager;
-import java.util.logging.Logger;
-
-
 
 import java.util.List;
 
@@ -52,6 +37,7 @@ public class ChargerView {
     private MapPoint mapPoint;
     private Float selectedDistance;
     private PoiLayer poiLayer;
+    private javafx.scene.control.Button backButton;
 
     public ChargerView(ChargerApiClient chargerApiClient) {
         this.chargerApiClient = chargerApiClient;
@@ -181,15 +167,15 @@ public class ChargerView {
         mapbox.getChildren().add(mapView);
         mapbox.setPrefSize(300.d, 500.d);
 
+        // create back button once and keep as field so it can be re-attached after loadChargers clears the container
+        backButton = new javafx.scene.control.Button("<- Back");
+        backButton.setOnAction(e -> callBack());
 
         loadChargers(cardsContainer, chargerApiClient.getCharger(event.getId()));
 
         centerPanel.getChildren().add(scrollPane);
 
-        // Back button
-        Button backButton = new Button("<- Back");
-        backButton.setOnAction(e -> callBack());
-        cardsContainer.getChildren().add(backButton);
+        // Back button is added inside loadChargers so it remains after reloading
 
         // Add sections to root layout
         root.setLeft(sidebar);
@@ -204,6 +190,9 @@ public class ChargerView {
 
     private void loadChargers(VBox cardsContainer, List<ChargerDTO> chargers) {
         cardsContainer.getChildren().clear();
+        // Remove old charger markers from map before adding new ones
+        removeChargerMarkers();
+
         if (!chargers.isEmpty()) {
             // Create cards for each event
             for (ChargerDTO charger : chargers) {
@@ -222,15 +211,30 @@ public class ChargerView {
                     }
                 }
             }
+            // re-attach back button so it's always available
+            if (backButton != null && !cardsContainer.getChildren().contains(backButton)) {
+                cardsContainer.getChildren().add(backButton);
+            }
         } else {
             // Show error message in UI
-            Label errorLabel = new Label("No events found");
+            Label errorLabel = new Label("No charger found");
             errorLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #666;");
             cardsContainer.getChildren().add(errorLabel);
+            // still add back button when no results
+            if (backButton != null && !cardsContainer.getChildren().contains(backButton)) {
+                cardsContainer.getChildren().add(backButton);
+            }
         }
     }
 
     
+    private void removeChargerMarkers() {
+        if (poiLayer != null) {
+            // Remove all charger markers but keep position and event markers
+            poiLayer.removePointsByUserData("position", "event");
+        }
+    }
+
     private ChargerCard createChargerCard(ChargerDTO charger) {
         ChargerCard card = new ChargerCard(charger);
 
