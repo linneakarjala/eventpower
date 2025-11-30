@@ -52,13 +52,13 @@ public class EventDetailCard extends VBox {
         dateLabel.setWrapText(true);
         dateLabel.setMaxWidth(250);
 
-        Label priceLabel = new Label(priceRange);
+        Label priceLabel = new Label("Price Range: " + priceRange);
         priceLabel.setFont(Font.font("System", FontWeight.BOLD, 15));
         priceLabel.setStyle("-fx-text-fill: #212121;");
         priceLabel.setWrapText(true);
         priceLabel.setMaxWidth(250);
 
-        Label descriptionLabel = new Label(eventDescription);
+        Label descriptionLabel = new Label("Description: " + eventDescription);
         descriptionLabel.setFont(Font.font("System", FontWeight.BOLD, 15));
         descriptionLabel.setStyle("-fx-text-fill: #212121;");
         descriptionLabel.setWrapText(true);
