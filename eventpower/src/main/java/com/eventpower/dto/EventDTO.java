@@ -9,6 +9,7 @@ public class EventDTO {
 
     // attributes
     private String name;
+    private Boolean isFavorite;
     private String time;
     private String country;
     private String city;
@@ -27,20 +28,22 @@ public class EventDTO {
 
     // constructor
     public EventDTO(String name,
-        String time,
-        String country,
-        String city,
-        String segment,
-        String genre,
-        String priceRange,
-        String description,
-        String eventURL,
-        String externalLinks,
-        float latitude,
-        float longitude,
-        String image
+                    Boolean isFavorite,
+                    String time,
+                    String country,
+                    String city,
+                    String segment,
+                    String genre,
+                    String priceRange,
+                    String description,
+                    String eventURL,
+                    String externalLinks,
+                    float latitude,
+                    float longitude,
+                    String image
     ) {
         this.name = name;
+        this.isFavorite = isFavorite;
         this.time = time;
         this.country = country;
         this.city = city;
@@ -55,9 +58,10 @@ public class EventDTO {
         this.image = image;
     }
 
-    public EventDTO(Long id, String name, String time, String country, String city, String segment, String genre, String priceRange, String description, String eventURL, String externalLinks, Float latitude, Float longitude, String image) {
+    public EventDTO(Long id, String name, Boolean isFavorite, String time, String country, String city, String segment, String genre, String priceRange, String description, String eventURL, String externalLinks, Float latitude, Float longitude, String image) {
         this.id = id;
         this.name = name;
+        this.isFavorite = isFavorite;
         this.time = time;
         this.country = country;
         this.city = city;
@@ -75,6 +79,7 @@ public class EventDTO {
     // getters
     public Long getId() {return id;}
     public String getName() {return name;}
+    public Boolean getIsFavorite() {return isFavorite;}
     public String getTime() {return time;}
     public String getCountry() {return country;}
     public String getCity() {return city;}
@@ -88,4 +93,5 @@ public class EventDTO {
     public Float getLongitude() {return longitude;}
     public String getImage() {return image;}
 
+    public void setIsFavorite(Boolean isFavorite) {this.isFavorite = isFavorite;}
 }

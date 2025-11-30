@@ -19,6 +19,7 @@ import java.util.List;
 public class MainView {
     private EventCallback onEventSelected = null;
     private EventApiClient eventApiClient;
+    private VBox favoriteContainer;
 
     public MainView(EventApiClient eventApiClient) {
         this.eventApiClient = eventApiClient;
@@ -51,7 +52,14 @@ public class MainView {
         Text title = new Text("Event Charger Finder");
         title.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         Separator separator = new Separator();
-        sidebar.getChildren().addAll(title, separator);
+
+        favoriteContainer = new VBox();
+        favoriteContainer.setSpacing(12);
+        favoriteContainer.setPadding(new Insets(20));
+
+        sidebar.getChildren().addAll(title, separator, favoriteContainer);
+
+        loadFavoriteEvents(favoriteContainer, eventApiClient.getFavoriteEvents());
 
         VBox centerPanel = new VBox(20);
         centerPanel.setPadding(new Insets(20));
@@ -81,6 +89,11 @@ public class MainView {
         return root;
     }
 
+    private void refreshFavorites() {
+        List<EventDTO> favoriteEvents = eventApiClient.getFavoriteEvents();
+        loadFavoriteEvents(favoriteContainer, favoriteEvents);
+    }
+
     private void loadEvents(VBox cardsContainer, List<EventDTO> events) {
         cardsContainer.getChildren().clear();
         if (!events.isEmpty()) {
@@ -97,8 +110,33 @@ public class MainView {
         }
     }
 
+    private void loadFavoriteEvents(VBox cardsContainer, List<EventDTO> favoriteEvents) {
+        cardsContainer.getChildren().clear();
+        if (!favoriteEvents.isEmpty()) {
+            // Create cards for each event
+            for (EventDTO event : favoriteEvents) {
+                FavoriteEventCard eventCard = createFavoriteEventCard(event);
+                cardsContainer.getChildren().add(eventCard);
+            }
+        } else {
+            // Show error message in UI
+            Label errorLabel = new Label("No favorite events found");
+            errorLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #666;");
+            cardsContainer.getChildren().add(errorLabel);
+        }
+    }
+
     private EventCard createEventCard(EventDTO event) {
-        EventCard card = new EventCard(event);
+        EventCard card = new EventCard(event, eventApiClient);
+        card.setOnMouseClicked(e -> callEventSelected(event));
+        card.setOnFavoriteChanged(() -> {
+            refreshFavorites();
+        });
+        return card;
+    }
+
+    private FavoriteEventCard createFavoriteEventCard(EventDTO event) {
+        FavoriteEventCard card = new FavoriteEventCard(event);
         card.setOnMouseClicked(e -> callEventSelected(event));
         return card;
     }
