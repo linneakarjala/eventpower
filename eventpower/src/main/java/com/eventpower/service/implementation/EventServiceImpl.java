@@ -193,22 +193,4 @@ public class EventServiceImpl implements EventService {
         );
     }
 
-    // Convert Event entity to EventDTO
-    private Event convertToEntity(EventDTO dto) {
-        Event event = new Event(dto.getName());
-        event.setFavorite(dto.getIsFavorite() != null ? dto.getIsFavorite() : false);
-        event.setTime(dto.getTime());
-        event.setCountry(dto.getCountry());
-        event.setCity(dto.getCity());
-        event.setSegment(dto.getSegment());
-        event.setGenre(dto.getGenre());
-        event.setPriceRange(dto.getPriceRange());
-        event.setDescription(dto.getDescription());
-        event.setEventUrl(dto.getEventURL());
-        event.setExternalLinks(dto.getExternalLinks());
-        event.setLatitude(dto.getLatitude());
-        event.setLongitude(dto.getLongitude());
-        event.setImage(dto.getImage());
-        return event;
-    }
 }
