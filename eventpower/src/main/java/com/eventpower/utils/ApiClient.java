@@ -9,4 +9,5 @@ public class ApiClient {
     public String fetchData(String url) {
         return restTemplate.getForObject(url, String.class);
     }
+    // Add more helper methods as needed
 }

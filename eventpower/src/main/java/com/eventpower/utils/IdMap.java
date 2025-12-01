@@ -8,7 +8,7 @@ public class IdMap {
     private static final HashMap<Integer, String> connectionTypeMap = new HashMap<>();
     private static final HashMap<Integer, String> levelMap = new HashMap<>();
 
-    // static block → executed only once when the class is loaded
+    // static block → suoritetaan vain kerran kun luokka ladataan
     static {
         fillUsageTypeMap();
         fillConnectionTypeMap();

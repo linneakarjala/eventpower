@@ -28,10 +28,7 @@ import com.gluonhq.attach.util.Services;
 import com.gluonhq.maps.MapLayer;
 import com.gluonhq.maps.MapPoint;
 import com.gluonhq.maps.MapView;
-
 import javafx.scene.shape.Circle;
-
-import com.eventpower.utils.CoordinateUtils;
 
 import java.util.List;
 
@@ -47,20 +44,50 @@ public class ChargerView {
     private javafx.scene.control.Button backButton;
     private Label eventLocationErrorLabel;
 
-    
+    private boolean isValidCoordinate(Float lat, Float lon) {
+        if (lat == null || lon == null) return false;
+        // reject obvious invalid defaults like 0,0 and out-of-range values
+        if (lat == 0.0f && lon == 0.0f) return false;
+        if (lat < -90.0f || lat > 90.0f) return false;
+        if (lon < -180.0f || lon > 180.0f) return false;
+        return true;
+    }
+
+    public ChargerView(ChargerApiClient chargerApiClient) {
+        this.chargerApiClient = chargerApiClient;
+    }
+
+    public void setOnBackButton(ViewCallback callback) {
+        this.onBackButton = callback;
+    }
+    private void callChargerSelected(ChargerDTO charger) {
+        if (onChargerSelected != null) {
+            onChargerSelected.call(charger);
+        }
+    }
+    private void callBack() {
+        if (onBackButton != null) {
+            onBackButton.call();
+        }
+    }
+
+    public void setEvent(EventDTO event) {
+        this.event = event;
+    }
+
     public Parent getChargerView() {
         BorderPane root = new BorderPane();
         VBox sidebar = new VBox(15);
 
         // Mapbox 
         VBox mapbox = new VBox(20);
+
         MapView mapView = new MapView();
         mapView.setPrefSize(600, 650);
         VBox.setVgrow(mapView, Priority.ALWAYS);
 
         // If we have an event with valid coordinates, center the map there and zoom in.
-        if (this.event != null && CoordinateUtils.isValidCoordinate(this.event.getLatitude(),
-                this.event.getLongitude())) {
+        if (this.event != null && isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
             MapPoint eventPoint = new MapPoint(this.event.getLatitude(), this.event.getLongitude());
             mapView.setCenter(eventPoint);
             mapView.setZoom(13);
@@ -100,6 +127,7 @@ public class ChargerView {
         centerPanel.setPadding(new Insets(20));
         centerPanel.setStyle("-fx-background-color: #F5F5F5;");
         centerPanel.setPrefWidth(640);
+
 
         VBox rightPanel = new VBox();
         rightPanel.setPadding(new Insets(20));
@@ -169,7 +197,7 @@ public class ChargerView {
         eventLocationErrorLabel = new Label();
         eventLocationErrorLabel.setFont(Font.font("System", FontWeight.NORMAL, 16));
         eventLocationErrorLabel.setStyle("-fx-text-fill: #b00020;");
-        if (this.event != null && !CoordinateUtils.isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
+        if (this.event != null && !isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
             eventLocationErrorLabel.setText("Invalid event location — map is not centered.");
             eventLocationErrorLabel.setVisible(true);
         } else {
@@ -192,7 +220,7 @@ public class ChargerView {
         return root;
     }
 
-    // Load chargers into the cards container and add markers to the map
+
     private void loadChargers(VBox cardsContainer, List<ChargerDTO> chargers) {
         cardsContainer.getChildren().clear();
         // Remove old charger markers from map before adding new ones
@@ -205,7 +233,7 @@ public class ChargerView {
             // filter out chargers with invalid coordinates (e.g. 0,0)
             java.util.List<ChargerDTO> visible = new java.util.ArrayList<>();
             for (ChargerDTO charger : chargers) {
-                if (CoordinateUtils.isValidCoordinate(charger.getLatitude(), charger.getLongitude())) {
+                if (isValidCoordinate(charger.getLatitude(), charger.getLongitude())) {
                     visible.add(charger);
                 }
             }
@@ -250,14 +278,14 @@ public class ChargerView {
         }
     }
 
+    
     private void removeChargerMarkers() {
         if (poiLayer != null) {
             // Remove all charger markers but keep position and event markers
             poiLayer.removePointsByUserData("position", "event");
         }
     }
-    
-    // Create a ChargerCard for a given charger
+
     private ChargerCard createChargerCard(ChargerDTO charger) {
         ChargerCard card = new ChargerCard(charger);
 
@@ -266,7 +294,7 @@ public class ChargerView {
         return card;
     }
 
-    // Creates a layer with position and event markers
+
     private MapLayer positionLayer() {
         return Services.get(PositionService.class)
                 .map(positionService -> {
@@ -287,7 +315,7 @@ public class ChargerView {
                     answer.addPoint(mapPoint, positionIcon);
 
                     // If we have an event with valid coordinates, add a distinct event pin
-                    if (this.event != null && CoordinateUtils.isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
+                    if (this.event != null && isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
                         try {
                             MapPoint eventPoint = new MapPoint(this.event.getLatitude(), this.event.getLongitude());
                             Circle eventIcon = new Circle(10, Color.RED);
@@ -314,7 +342,7 @@ public class ChargerView {
                     positionIcon.setUserData("position");
                     answer.addPoint(mapPoint, positionIcon);
                     // add event pin if available and valid
-                    if (this.event != null && CoordinateUtils.isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
+                    if (this.event != null && isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
                         try {
                             MapPoint eventPoint = new MapPoint(this.event.getLatitude(), this.event.getLongitude());
                             Circle eventIcon = new Circle(10, Color.RED);
@@ -326,31 +354,6 @@ public class ChargerView {
                     }
                     return answer;
                 });
-    }
-
-
-    public ChargerView(ChargerApiClient chargerApiClient) {
-        this.chargerApiClient = chargerApiClient;
-    }
-
-    public void setOnBackButton(ViewCallback callback) {
-        this.onBackButton = callback;
-    }
-
-    private void callChargerSelected(ChargerDTO charger) {
-        if (onChargerSelected != null) {
-            onChargerSelected.call(charger);
-        }
-    }
-
-    private void callBack() {
-        if (onBackButton != null) {
-            onBackButton.call();
-        }
-    }
-
-    public void setEvent(EventDTO event) {
-        this.event = event;
     }
 
 }

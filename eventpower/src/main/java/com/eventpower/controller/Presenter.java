@@ -1,5 +1,6 @@
 package com.eventpower.controller;
 
+import com.eventpower.dto.ChargerDTO;
 import com.eventpower.dto.EventDTO;
 import com.eventpower.view.ChargerView;
 import com.eventpower.view.EventView;

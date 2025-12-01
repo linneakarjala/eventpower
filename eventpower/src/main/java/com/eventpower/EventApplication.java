@@ -1,5 +1,6 @@
 package com.eventpower;
 
+import com.eventpower.service.EventService;
 import javafx.application.Application;
 import javafx.application.HostServices;
 import javafx.application.Platform;

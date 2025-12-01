@@ -85,6 +85,5 @@ public class PoiLayer extends MapLayer {
         }
     }
 
-    
 }
 
