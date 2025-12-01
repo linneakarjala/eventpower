@@ -101,6 +101,12 @@ public class ChargerView {
         mapView.addLayer(positionLayer());
         mapbox.setPrefSize(600.d, 650.d);
         mapbox.setMinSize(600, 650);
+        // Round the map container corners using a clipped Rectangle
+        mapbox.setStyle("-fx-border-radius: 8; -fx-background-radius: 8;");
+        javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle(600, 650);
+        clip.setArcWidth(16);
+        clip.setArcHeight(16);
+        mapbox.setClip(clip);
 
 
         // Sidebar setup
@@ -189,7 +195,7 @@ public class ChargerView {
 
         // initialize event location error label (will be added to cards container by loadChargers)
         eventLocationErrorLabel = new Label();
-        eventLocationErrorLabel.setFont(Font.font("System", FontWeight.NORMAL, 13));
+        eventLocationErrorLabel.setFont(Font.font("System", FontWeight.NORMAL, 16));
         eventLocationErrorLabel.setStyle("-fx-text-fill: #b00020;");
         if (this.event != null && !isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
             eventLocationErrorLabel.setText("Invalid event location — map is not centered.");
