@@ -6,7 +6,6 @@ import com.eventpower.dto.EventDTO;
 import com.eventpower.entity.Charger;
 import com.eventpower.service.ChargerMapper;
 import com.eventpower.entity.Connection;
-import com.eventpower.entity.Event;
 import com.eventpower.repository.ChargerRepository;
 import com.eventpower.service.ChargerService;
 import com.eventpower.service.EventService;
@@ -126,7 +125,7 @@ public class ChargerServiceImpl implements ChargerService {
 
         String url = "https://api.openchargemap.io/v3/poi/?output=json" +
                 "&countrycode=FI" +
-                "&maxresults=10" +
+                "&maxresults=100" +
                 "&key=" + apiKey +
                 "&latitude=" + event.getLatitude() +
                 "&longitude=" + event.getLongitude() +

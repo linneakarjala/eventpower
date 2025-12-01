@@ -1,7 +1,6 @@
 package com.eventpower.service;
 
 import com.eventpower.dto.ChargerDTO;
-import com.eventpower.entity.Event;
 
 import java.util.List;
 import java.util.Optional;
