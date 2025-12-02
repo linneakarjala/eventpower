@@ -32,8 +32,6 @@ class EventParsingTest {
     @Test
     @DisplayName("Parses event time correctly")
     void parsesEventTime() {
-        Event firstEvent = result.getFirst();
-
         assertEquals("2077-07-15 19:30:00", firstEvent.getTime());
     }
 
