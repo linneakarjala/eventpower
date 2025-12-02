@@ -78,6 +78,7 @@ Utils: collection of helper classes
 - ChargerReferenceData: provides charger attributes (such as connection type, usage type) in string format based on attribute IDs
 - ChargerMapper: creates ChargerDTO based off Charger-object
 - EventMapper: creates EventDTO based off Event-object
+- CoordinateValidator: Checks whether a given coordinate is valid
 
 View: renders user interface
 
