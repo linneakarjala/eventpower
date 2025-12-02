@@ -64,7 +64,7 @@ Repository: the database storing events and chargers
 - FavoriteEventRepository: stores user’s favorite events
 - ChargerRepository: stores all chargers
 
-DTO: models data-transfer-objects and handles mapping between entities and dto:s.
+DTO: models data-transfer-objects
 
 - ChargerDTO: represents Charger-object, used for passing charger data between back- and front-end.
 - EventDTO: represents Event-object, used for passing event data between back- and front-end.
