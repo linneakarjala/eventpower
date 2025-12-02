@@ -13,8 +13,6 @@ public class HandleEventData {
 
     public HandleEventData(){}
 
-    private List<Event> savedEvents = new ArrayList<>();
-
     public List<Event> parseEventData(String body) {
         // palautettava lista
         List<Event> eventList = new ArrayList<>();
@@ -143,11 +141,4 @@ public class HandleEventData {
         return eventList;
     }
 
-    public void saveEvent(Event event){
-        savedEvents.add(event);
-    }
-
-    public void removeEvent(Event event){
-        savedEvents.remove(event);
-    }
 }

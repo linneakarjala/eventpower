@@ -1,13 +1,9 @@
 package com.eventpower.dto;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
 public class EventDTO {
-    private Long id;
 
     // attributes
+    private Long id;
     private String name;
     private Boolean isFavorite;
     private String time;
@@ -27,37 +23,6 @@ public class EventDTO {
     public EventDTO() {}
 
     // constructor
-    public EventDTO(String name,
-                    Boolean isFavorite,
-                    String time,
-                    String country,
-                    String city,
-                    String segment,
-                    String genre,
-                    String priceRange,
-                    String description,
-                    String eventURL,
-                    String externalLinks,
-                    float latitude,
-                    float longitude,
-                    String image
-    ) {
-        this.name = name;
-        this.isFavorite = isFavorite;
-        this.time = time;
-        this.country = country;
-        this.city = city;
-        this.segment = segment;
-        this.genre = genre;
-        this.priceRange = priceRange;
-        this.description = description;
-        this.eventURL = eventURL;
-        this.externalLinks = externalLinks;
-        this.latitude = latitude;
-        this.longitude = longitude;
-        this.image = image;
-    }
-
     public EventDTO(Long id, String name, Boolean isFavorite, String time, String country, String city, String segment, String genre, String priceRange, String description, String eventURL, String externalLinks, Float latitude, Float longitude, String image) {
         this.id = id;
         this.name = name;

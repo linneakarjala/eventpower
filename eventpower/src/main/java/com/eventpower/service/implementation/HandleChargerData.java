@@ -49,19 +49,6 @@ public class HandleChargerData {
                 charger.setUsageType(ChargerReferenceData.getUsageType(obj.optInt("UsageTypeID", 0)));
                 charger.setUsageCost(obj.optString("UsageCost", "Unknown"));
 
-
-                // debug print out
-                /* 
-                System.out.println("--------------------------------");
-                System.out.println("  Title: " + charger.getTitle());
-                System.out.println("  Address: " + charger.getAddress());
-                System.out.println("  Town: " + charger.getTown());
-                System.out.println("  Postcode: " + charger.getPostcode());
-                System.out.println("  Country: " + charger.getCountry());
-                System.out.println("  Location: (" + charger.getLongitude() + ", " + charger.getLatitude() + ")");
-                System.out.println("  UsageCost: " + charger.getUsageCost());
-                System.out.println("  UsageType: " + charger.getUsageType()); */
-
                 // go through Connections array
                 JSONArray connections = obj.optJSONArray("Connections");
                 if (connections != null) {
@@ -76,15 +63,6 @@ public class HandleChargerData {
                                 (float) conn.optDouble("PowerKW", 0.0),
                                 conn.optString("Quantity", "null")
                         );
-
-                        //debug print out
-                        /* 
-                        System.out.println("  -> Connection #" + (j+1));
-                        System.out.println("     Type: " + c.getConnectionType());
-                        System.out.println("     " + c.getLevel());
-                        System.out.println("     Power: " + c.getPowerKW() + " kW");
-                        System.out.println("     Quantity: " + c.getQuantity()); */
-
                         charger.addConnection(c);
                     }
                 }
@@ -96,11 +74,6 @@ public class HandleChargerData {
             System.out.println("Virhe JSONin käsittelyssä: " + e.getMessage());
         }
         return chargerList;
-    }
-
-    // save chargers to the class variable
-    public void saveChargers(List<Charger> chargers) {
-        savedChargers = chargers;
     }
 
 }
