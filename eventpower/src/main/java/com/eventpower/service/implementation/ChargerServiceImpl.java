@@ -1,15 +1,14 @@
 package com.eventpower.service.implementation;
 
 import com.eventpower.dto.ChargerDTO;
-import com.eventpower.dto.ConnectionDTO;
 import com.eventpower.dto.EventDTO;
 import com.eventpower.entity.Charger;
-import com.eventpower.service.ChargerMapper;
-import com.eventpower.entity.Connection;
 import com.eventpower.repository.ChargerRepository;
 import com.eventpower.service.ChargerService;
 import com.eventpower.service.EventService;
 import com.eventpower.utils.ApiClient;
+import com.eventpower.utils.ChargerMapper;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -25,7 +24,8 @@ public class ChargerServiceImpl implements ChargerService {
     private final ChargerRepository chargerRepository;
     private final EventService eventService;
     private final ApiClient apiClient;
-    private final HandleChargerData chargerDataHandler;
+    private final ChargerDataHandler chargerDataHandler;
+    private final ChargerMapper chargerMapper;
 
     @Value("${openchargemap.api.key:}")
     private String apiKey;
@@ -35,28 +35,22 @@ public class ChargerServiceImpl implements ChargerService {
         this.chargerRepository = chargerRepository;
         this.eventService = eventService;
         this.apiClient = apiClient;
-        this.chargerDataHandler = new HandleChargerData();
+        this.chargerDataHandler = new ChargerDataHandler();
+        this.chargerMapper = new ChargerMapper();
     }
 
     @Override
     public List<ChargerDTO> getAllChargers() {
         List<Charger> chargers = (List<Charger>) chargerRepository.findAll();
         return chargers.stream()
-                .map(this::convertToDTO)
+                .map(chargerMapper)
                 .collect(Collectors.toList());
     }
 
     @Override
     public Optional<ChargerDTO> getChargerById(Long id) {
         return chargerRepository.findById(id)
-                .map(this::convertToDTO);
-    }
-
-    @Override
-    public ChargerDTO saveCharger(ChargerDTO chargerDTO) {
-        Charger charger = convertToEntity(chargerDTO);
-        Charger savedCharger = chargerRepository.save(charger);
-        return convertToDTO(savedCharger);
+                .map(chargerMapper);
     }
 
     @Override
@@ -125,7 +119,7 @@ public class ChargerServiceImpl implements ChargerService {
 
         String url = "https://api.openchargemap.io/v3/poi/?output=json" +
                 "&countrycode=FI" +
-                "&maxresults=100" +
+                "&maxresults=10" +
                 "&key=" + apiKey +
                 "&latitude=" + event.getLatitude() +
                 "&longitude=" + event.getLongitude() +
@@ -160,60 +154,4 @@ public class ChargerServiceImpl implements ChargerService {
                 .collect(Collectors.toList());
     }
 
-    // Convert ChargerDTO to Charger entity
-    private Charger convertToEntity(ChargerDTO dto) {
-        Charger charger = new Charger();
-        charger.setTitle(dto.getTitle());
-        charger.setAddress(dto.getAddress());
-        charger.setTown(dto.getTown());
-        charger.setPostcode(dto.getPostcode());
-        charger.setUsageType(dto.getUsageType());
-        charger.setUsageCost(dto.getUsageCost());
-        List<Connection> connections = dto.getConnections().stream()
-                .map(this::convertConnectionToEntity)
-                .collect(Collectors.toList());
-        charger.setConnections(connections);
-        charger.setLocation(dto.getLongitude(), dto.getLatitude());
-        charger.setDistanceFromEvent(dto.getDistanceFromEvent());
-        return charger;
-    }
-
-    // Convert Charger entity to ChargerDTO
-    private ChargerDTO convertToDTO(Charger entity) {
-
-        List<ConnectionDTO> connectionDTOs = entity.getConnections().stream()
-                .map(this::convertConnectionToDTO)
-                .collect(Collectors.toList());
-
-        return new ChargerDTO(
-            entity.getTitle(),
-            entity.getAddress(),
-            entity.getTown(),
-            entity.getPostcode(),
-            entity.getUsageType(),
-            entity.getUsageCost(),
-            connectionDTOs,
-            entity.getLongitude(),
-            entity.getLatitude(),
-            entity.getDistanceFromEvent()
-        );
-    }
-
-    private Connection convertConnectionToEntity(ConnectionDTO dto) {
-        return new Connection(
-                dto.getConnectionType(),
-                dto.getLevel(),
-                dto.getPowerKW(),
-                dto.getQuantity()
-        );
-    }
-
-    private ConnectionDTO convertConnectionToDTO(Connection entity) {
-        return new ConnectionDTO(
-                entity.getConnectionType(),
-                entity.getLevel(),
-                entity.getPowerKW(),
-                entity.getQuantity()
-        );
-    }
 }

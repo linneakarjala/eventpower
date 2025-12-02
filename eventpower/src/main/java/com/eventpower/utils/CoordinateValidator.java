@@ -3,8 +3,8 @@ package com.eventpower.utils;
 /**
  * Utility class for coordinate validation
  */
-public final class CoordinateUtils {
-    private CoordinateUtils() {}
+public final class CoordinateValidator {
+    private CoordinateValidator() {}
 
     /**
      * Validates if latitude and longitude are valid geographic coordinates

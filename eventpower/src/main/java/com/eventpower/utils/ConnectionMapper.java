@@ -1,4 +1,4 @@
-package com.eventpower.service;
+package com.eventpower.utils;
 
 import com.eventpower.dto.ConnectionDTO;
 import com.eventpower.entity.Connection;

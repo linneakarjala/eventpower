@@ -1,9 +1,7 @@
-package com.eventpower.controller;
+package com.eventpower.view;
 
 import com.eventpower.dto.EventDTO;
-import com.eventpower.view.ChargerView;
-import com.eventpower.view.EventView;
-import com.eventpower.view.MainView;
+
 import javafx.application.HostServices;
 import javafx.scene.Scene;
 import javafx.stage.Stage;

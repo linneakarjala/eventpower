@@ -34,12 +34,6 @@ public class ChargerController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Create new charger
-    @PostMapping
-    public ChargerDTO createCharger(@RequestBody ChargerDTO chargerDTO) {
-        return chargerService.saveCharger(chargerDTO);
-    }
-
     // Delete charger
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCharger(@PathVariable Long id) {

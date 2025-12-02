@@ -5,9 +5,10 @@ import com.eventpower.entity.Event;
 import com.eventpower.repository.EventRepository;
 import com.eventpower.repository.FavoriteEventRepository;
 import com.eventpower.service.EventService;
-import com.eventpower.service.EventEntityMapper;
-import com.eventpower.service.EventMapper;
 import com.eventpower.utils.ApiClient;
+import com.eventpower.utils.EventMapper;
+
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -23,7 +24,8 @@ public class EventServiceImpl implements EventService {
     private final EventRepository eventRepository;
     private final FavoriteEventRepository favoriteEventRepository;
     private final ApiClient apiClient;
-    private final HandleEventData eventDataHandler;
+    private final EventDataHandler eventDataHandler;
+    private final EventMapper eventMapper;
 
     @Value("${ticketmaster.api.key:}")
     private String apiKey;
@@ -33,14 +35,15 @@ public class EventServiceImpl implements EventService {
         this.eventRepository = eventRepository;
         this.favoriteEventRepository = favoriteEventRepository;
         this.apiClient = apiClient;
-        this.eventDataHandler = new HandleEventData();
+        this.eventDataHandler = new EventDataHandler();
+        this.eventMapper = new EventMapper();
     }
 
     @Override
     public List<EventDTO> getAllEvents() {
         List<Event> events = (List<Event>) eventRepository.findAll();
         return events.stream()
-                .map(this::convertToDTO)
+                .map(eventMapper)
                 .collect(Collectors.toList());
     }
 
@@ -48,22 +51,14 @@ public class EventServiceImpl implements EventService {
     public List<EventDTO> getFavoriteEvents() {
         List<Event> events = favoriteEventRepository.findByIsFavoriteTrue();
         return events.stream()
-                .map(this::convertToDTO)
+                .map(eventMapper)
                 .collect(Collectors.toList());
     }
 
     @Override
     public Optional<EventDTO> getEventById(Long id) {
         return eventRepository.findById(id)
-                .map(this::convertToDTO);
-    }
-
-    @Override
-    public EventDTO saveEvent(EventDTO eventDTO) {
-        EventEntityMapper eventEntityMapper = new EventEntityMapper();
-        Event event = eventEntityMapper.apply(eventDTO);
-        Event savedEvent = eventRepository.save(event);
-        return convertToDTO(savedEvent);
+                .map(eventMapper);
     }
 
     @Override
@@ -73,7 +68,7 @@ public class EventServiceImpl implements EventService {
             Event event = eventOpt.get();
             event.setFavorite(!event.getIsFavorite());
             Event saved = favoriteEventRepository.save(event);
-            return Optional.of(convertToDTO(saved));
+            return Optional.of(eventMapper.apply(saved));
         }
         return Optional.empty();
     }
@@ -108,7 +103,7 @@ public class EventServiceImpl implements EventService {
 
         // Convert to DTOs and return
         return savedEvents.stream()
-                .map(this::convertToDTO)
+                .map(eventMapper)
                 .collect(Collectors.toList());
     }
 
@@ -167,30 +162,8 @@ public class EventServiceImpl implements EventService {
 
         // Convert to DTOs and return
         return savedEvents.stream()
-                .map(this::convertToDTO)
+                .map(eventMapper)
                 .collect(Collectors.toList());
-    }
-
-
-    // Convert EventDTO to Event entity
-    private EventDTO convertToDTO(Event entity) {
-        return new EventDTO(
-                entity.getId(),
-                entity.getName(),
-                entity.getIsFavorite(),
-                entity.getTime(),
-                entity.getCountry(),
-                entity.getCity(),
-                entity.getSegment(),
-                entity.getGenre(),
-                entity.getPriceRange(),
-                entity.getDescription(),
-                entity.getEventURL(),
-                entity.getExternalLinks(),
-                entity.getLatitude(),
-                entity.getLongitude(),
-                entity.getImage()
-        );
     }
 
 }
