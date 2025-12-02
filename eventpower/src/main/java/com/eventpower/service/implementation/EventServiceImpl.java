@@ -5,9 +5,11 @@ import com.eventpower.entity.Event;
 import com.eventpower.repository.EventRepository;
 import com.eventpower.repository.FavoriteEventRepository;
 import com.eventpower.service.EventService;
-import com.eventpower.service.EventEntityMapper;
-import com.eventpower.service.EventMapper;
 import com.eventpower.utils.ApiClient;
+import com.eventpower.utils.EventMapper;
+import com.eventpower.utils.EventEntityMapper;
+
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -193,4 +195,22 @@ public class EventServiceImpl implements EventService {
         );
     }
 
+    // Convert Event entity to EventDTO
+    private Event convertToEntity(EventDTO dto) {
+        Event event = new Event(dto.getName());
+        event.setFavorite(dto.getIsFavorite() != null ? dto.getIsFavorite() : false);
+        event.setTime(dto.getTime());
+        event.setCountry(dto.getCountry());
+        event.setCity(dto.getCity());
+        event.setSegment(dto.getSegment());
+        event.setGenre(dto.getGenre());
+        event.setPriceRange(dto.getPriceRange());
+        event.setDescription(dto.getDescription());
+        event.setEventUrl(dto.getEventURL());
+        event.setExternalLinks(dto.getExternalLinks());
+        event.setLatitude(dto.getLatitude());
+        event.setLongitude(dto.getLongitude());
+        event.setImage(dto.getImage());
+        return event;
+    }
 }

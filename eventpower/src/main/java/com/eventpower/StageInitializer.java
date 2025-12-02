@@ -1,10 +1,11 @@
 package com.eventpower;
 
 import com.eventpower.EventApplication.StageReadyEvent;
-import com.eventpower.controller.Presenter;
 import com.eventpower.view.ChargerView;
 import com.eventpower.view.EventView;
 import com.eventpower.view.MainView;
+import com.eventpower.view.Presenter;
+
 import javafx.application.HostServices;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Value;

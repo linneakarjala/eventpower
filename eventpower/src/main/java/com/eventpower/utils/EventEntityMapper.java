@@ -1,4 +1,4 @@
-package com.eventpower.service;
+package com.eventpower.utils;
 
 import com.eventpower.dto.EventDTO;
 import com.eventpower.entity.Event;

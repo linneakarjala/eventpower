@@ -31,7 +31,7 @@ import com.gluonhq.maps.MapView;
 
 import javafx.scene.shape.Circle;
 
-import com.eventpower.utils.CoordinateUtils;
+import com.eventpower.utils.CoordinateValidator;
 
 import java.util.List;
 
@@ -59,7 +59,7 @@ public class ChargerView {
         VBox.setVgrow(mapView, Priority.ALWAYS);
 
         // If we have an event with valid coordinates, center the map there and zoom in.
-        if (this.event != null && CoordinateUtils.isValidCoordinate(this.event.getLatitude(),
+        if (this.event != null && CoordinateValidator.isValidCoordinate(this.event.getLatitude(),
                 this.event.getLongitude())) {
             MapPoint eventPoint = new MapPoint(this.event.getLatitude(), this.event.getLongitude());
             mapView.setCenter(eventPoint);
@@ -169,7 +169,7 @@ public class ChargerView {
         eventLocationErrorLabel = new Label();
         eventLocationErrorLabel.setFont(Font.font("System", FontWeight.NORMAL, 16));
         eventLocationErrorLabel.setStyle("-fx-text-fill: #b00020;");
-        if (this.event != null && !CoordinateUtils.isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
+        if (this.event != null && !CoordinateValidator.isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
             eventLocationErrorLabel.setText("Invalid event location — map is not centered.");
             eventLocationErrorLabel.setVisible(true);
         } else {
@@ -205,7 +205,7 @@ public class ChargerView {
             // filter out chargers with invalid coordinates (e.g. 0,0)
             java.util.List<ChargerDTO> visible = new java.util.ArrayList<>();
             for (ChargerDTO charger : chargers) {
-                if (CoordinateUtils.isValidCoordinate(charger.getLatitude(), charger.getLongitude())) {
+                if (CoordinateValidator.isValidCoordinate(charger.getLatitude(), charger.getLongitude())) {
                     visible.add(charger);
                 }
             }
@@ -287,7 +287,7 @@ public class ChargerView {
                     answer.addPoint(mapPoint, positionIcon);
 
                     // If we have an event with valid coordinates, add a distinct event pin
-                    if (this.event != null && CoordinateUtils.isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
+                    if (this.event != null && CoordinateValidator.isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
                         try {
                             MapPoint eventPoint = new MapPoint(this.event.getLatitude(), this.event.getLongitude());
                             Circle eventIcon = new Circle(10, Color.RED);
@@ -314,7 +314,7 @@ public class ChargerView {
                     positionIcon.setUserData("position");
                     answer.addPoint(mapPoint, positionIcon);
                     // add event pin if available and valid
-                    if (this.event != null && CoordinateUtils.isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
+                    if (this.event != null && CoordinateValidator.isValidCoordinate(this.event.getLatitude(), this.event.getLongitude())) {
                         try {
                             MapPoint eventPoint = new MapPoint(this.event.getLatitude(), this.event.getLongitude());
                             Circle eventIcon = new Circle(10, Color.RED);
