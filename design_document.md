@@ -67,6 +67,7 @@ Repository: the database storing events and chargers
 DTO: models data-transfer-objects
 
 - ChargerDTO: represents Charger-object, used for passing charger data between back- and front-end.
+- ConnectionDTO: represents Connection-object, carried by the ChargerDTO
 - EventDTO: represents Event-object, used for passing event data between back- and front-end.
 
 Utils: collection of helper classes
@@ -111,6 +112,10 @@ The EventApiClient and ChargerApiClient send HTTP requests to the application’
 
 The ChargerReferenceData provides conversion between the attribute IDs received from the external API and the names and explanations of these attributes. It is used by the ChargerDataHandler as an alternative to the handler doing all conversions by itself.
 
+The mapper classes perform conversions from entities to DTOs, which is used by the service layer.
+
+The coordinate validator is used by the charger view that verifies that the location reported by the event or charger is considered "legal". This means that obviously wrongly reported coordinates are handled gracefully.
+
 View  
 The view component renders the user interface, and reacts to user events by calling the EventApiClient and ChargerApiClient. These deliver an HTTP request to the back-end, and deliver the resulting data back to the front-end, resulting in an update of the program view. The view communicates with the back-end only through these HTTP requests.
 
@@ -120,7 +125,7 @@ Figure 2: Sequence diagram
 
 ## 6\. Design decisions
 
-Originally the program design consisted of four main parts: the data fetching, the events, the chargers and the user interface. We attempted to fit these into a simple Model-View-Controller architecture, resulting in a controller with many different responsibilities. Based on the midterm submission feedback, we changed the architecture and added several new layers to reduce the responsibilities of the controller and better separate the different tasks into different parts of the program.
+Originally the program design consisted of four main parts: the data fetching, the events, the chargers and the user interface. We attempted to fit these into a simple Model-View-Controller architecture, resulting in a controller with many different responsibilities. Based on the midterm submission feedback, we changed the architecture and added several new layers to reduce the responsibilities of the controller and better separate the different tasks into different parts of the program. We tried to follow SOLID principles while doing this, especially we tried to follow the single responsibility principle and Liskov Substitution principle throughout the project.
 
 The service layer took over several tasks from the controller, and the repository was added with the intent of having a database instead of storing our data in the program memory. The data objects are stored in the repository, and we introduced DTOs to transfer that data to the frontend. In our current program the DTOs are identical to the entities they represent, but separating the storage data and the transfer data into different objects allows for easier changes and expansion of the program in the possible future.
 
