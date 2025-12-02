@@ -9,9 +9,9 @@ import org.json.JSONArray;
 import com.eventpower.entity.Event;
 
 
-public class HandleEventData {
+public class EventDataHandler {
 
-    public HandleEventData(){}
+    public EventDataHandler(){}
 
     public List<Event> parseEventData(String body) {
         // palautettava lista

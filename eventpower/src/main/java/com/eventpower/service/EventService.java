@@ -9,7 +9,6 @@ public interface EventService {
     List<EventDTO> getFavoriteEvents();
     List<EventDTO> getSuggestedEvents();
     Optional<EventDTO> getEventById(Long id);
-    EventDTO saveEvent(EventDTO event);
     Optional<EventDTO> favoriteEvent(Long id);
     void deleteEvent(Long id);
 

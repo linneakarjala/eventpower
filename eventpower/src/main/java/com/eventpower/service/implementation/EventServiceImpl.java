@@ -7,7 +7,6 @@ import com.eventpower.repository.FavoriteEventRepository;
 import com.eventpower.service.EventService;
 import com.eventpower.utils.ApiClient;
 import com.eventpower.utils.EventMapper;
-import com.eventpower.utils.EventEntityMapper;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,9 +24,8 @@ public class EventServiceImpl implements EventService {
     private final EventRepository eventRepository;
     private final FavoriteEventRepository favoriteEventRepository;
     private final ApiClient apiClient;
-    private final HandleEventData eventDataHandler;
+    private final EventDataHandler eventDataHandler;
     private final EventMapper eventMapper;
-    private final EventEntityMapper eventEntityMapper;
 
     @Value("${ticketmaster.api.key:}")
     private String apiKey;
@@ -37,9 +35,8 @@ public class EventServiceImpl implements EventService {
         this.eventRepository = eventRepository;
         this.favoriteEventRepository = favoriteEventRepository;
         this.apiClient = apiClient;
-        this.eventDataHandler = new HandleEventData();
+        this.eventDataHandler = new EventDataHandler();
         this.eventMapper = new EventMapper();
-        this.eventEntityMapper = new EventEntityMapper();
     }
 
     @Override
@@ -62,13 +59,6 @@ public class EventServiceImpl implements EventService {
     public Optional<EventDTO> getEventById(Long id) {
         return eventRepository.findById(id)
                 .map(eventMapper);
-    }
-
-    @Override
-    public EventDTO saveEvent(EventDTO eventDTO) {
-        Event event = eventEntityMapper.apply(eventDTO);
-        eventRepository.save(event);
-        return eventDTO;
     }
 
     @Override

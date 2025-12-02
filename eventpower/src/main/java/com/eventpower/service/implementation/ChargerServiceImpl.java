@@ -1,10 +1,8 @@
 package com.eventpower.service.implementation;
 
 import com.eventpower.dto.ChargerDTO;
-import com.eventpower.dto.ConnectionDTO;
 import com.eventpower.dto.EventDTO;
 import com.eventpower.entity.Charger;
-import com.eventpower.entity.Connection;
 import com.eventpower.repository.ChargerRepository;
 import com.eventpower.service.ChargerService;
 import com.eventpower.service.EventService;
@@ -26,7 +24,7 @@ public class ChargerServiceImpl implements ChargerService {
     private final ChargerRepository chargerRepository;
     private final EventService eventService;
     private final ApiClient apiClient;
-    private final HandleChargerData chargerDataHandler;
+    private final ChargerDataHandler chargerDataHandler;
     private final ChargerMapper chargerMapper;
 
     @Value("${openchargemap.api.key:}")
@@ -37,7 +35,7 @@ public class ChargerServiceImpl implements ChargerService {
         this.chargerRepository = chargerRepository;
         this.eventService = eventService;
         this.apiClient = apiClient;
-        this.chargerDataHandler = new HandleChargerData();
+        this.chargerDataHandler = new ChargerDataHandler();
         this.chargerMapper = new ChargerMapper();
     }
 
@@ -53,13 +51,6 @@ public class ChargerServiceImpl implements ChargerService {
     public Optional<ChargerDTO> getChargerById(Long id) {
         return chargerRepository.findById(id)
                 .map(chargerMapper);
-    }
-
-    @Override
-    public ChargerDTO saveCharger(ChargerDTO chargerDTO) {
-        Charger charger = convertToEntity(chargerDTO);
-        chargerRepository.save(charger);
-        return chargerDTO;
     }
 
     @Override
@@ -163,31 +154,4 @@ public class ChargerServiceImpl implements ChargerService {
                 .collect(Collectors.toList());
     }
 
-    // Convert ChargerDTO to Charger entity
-    private Charger convertToEntity(ChargerDTO dto) {
-        Charger charger = new Charger();
-        charger.setTitle(dto.getTitle());
-        charger.setAddress(dto.getAddress());
-        charger.setTown(dto.getTown());
-        charger.setPostcode(dto.getPostcode());
-        charger.setCountry(dto.getCountry());
-        charger.setUsageType(dto.getUsageType());
-        charger.setUsageCost(dto.getUsageCost());
-        List<Connection> connections = dto.getConnections().stream()
-                .map(this::convertConnectionToEntity)
-                .collect(Collectors.toList());
-        charger.setConnections(connections);
-        charger.setLocation(dto.getLongitude(), dto.getLatitude());
-        charger.setDistanceFromEvent(dto.getDistanceFromEvent());
-        return charger;
-    }
-
-    private Connection convertConnectionToEntity(ConnectionDTO dto) {
-        return new Connection(
-                dto.getConnectionType(),
-                dto.getLevel(),
-                dto.getPowerKW(),
-                dto.getQuantity()
-        );
-    }
 }

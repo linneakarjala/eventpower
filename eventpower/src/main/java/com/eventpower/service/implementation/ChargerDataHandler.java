@@ -10,7 +10,7 @@ import com.eventpower.entity.Charger;
 import com.eventpower.entity.Connection;
 import com.eventpower.utils.ChargerReferenceData;
 
-public class HandleChargerData {
+public class ChargerDataHandler {
 
     // Saved charger list
     public List<Charger> savedChargers = new ArrayList<>();
