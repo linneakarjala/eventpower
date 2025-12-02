@@ -49,12 +49,6 @@ public class EventController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Create new event
-    @PostMapping
-    public EventDTO createEvent(@RequestBody EventDTO eventDTO) {
-        return eventService.saveEvent(eventDTO);
-    }
-
     @PostMapping("/favorite/{id}")
     public ResponseEntity<EventDTO> favoriteEvent(@PathVariable Long id) {
         Optional<EventDTO> event = eventService.favoriteEvent(id);
