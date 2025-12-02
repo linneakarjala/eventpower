@@ -119,7 +119,7 @@ public class ChargerServiceImpl implements ChargerService {
 
         String url = "https://api.openchargemap.io/v3/poi/?output=json" +
                 "&countrycode=FI" +
-                "&maxresults=10" +
+                "&maxresults=100" +
                 "&key=" + apiKey +
                 "&latitude=" + event.getLatitude() +
                 "&longitude=" + event.getLongitude() +
