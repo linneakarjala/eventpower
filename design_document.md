@@ -8,13 +8,9 @@
 
 ## 1\. Overall use-case
 
-The core idea of the project is to combine event data from Ticketmaster’s API with data from the Open Charge Map API to display information on the car chargers nearest to the chosen event location.
+This program combines event data from Ticketmaster’s API with data from the Open Charge Map API to display information on the car chargers nearest to the chosen event location. The user is able to save events to favourites and the application supports searching for events with a keyword, like event segment or name. The user can also select the radius at which chargers are displayed. No actual bookings can be made with the program.
 
-The application will enable the user to save events to favourites and the application will support a set of filters when searching for events. No actual bookings can be made with the program.
-
-The chosen APIs are free up to a suitable limit from the course perspective, and functionality for our use-case has been verified by calling required API endpoints with Postman.
-
-## 2\. Planned technologies
+## 2\. Technologies
 
 **Development tools**
 
@@ -22,18 +18,15 @@ The chosen APIs are free up to a suitable limit from the course perspective, and
 * IDE / Editor: **IntelliJ Idea / VSCode**
 * Version Control: **Gitlab**
 * API platform: **Postman**
-* Data fetching library: **Apache HttpClient**
-* Code formatter: TBD
+* Data fetching library: **Springboot RestTemplate**
 
-## 3\. Main components
+## 3\. Main UI components
 
-The program consists of three pages.
+The UI consists of three main pages.
 
 #### 3.1. Landing page
 
-The landing page consists of a sidebar on the left and a search view on the right. The sidebar component shows the user’s saved events for easy access to events the user plans to attend or finds interesting. The right side area is divided into a filters section and list view of event cards, with a search bar up at the top. The event cards will be populated with data fetched from the Ticketmaster API and each filter set by the user will edit the GET call to be sent. These filters could include the city, price range, date, etc.
-
-The event card components will contain a summary of the event with the main details. Clicking on an event card will lead the user to the event page.
+The landing page consists of a sidebar on the left and a search view on the right. The sidebar component shows the user’s saved events for easy access to events the user plans to attend or finds interesting. The right side shows a list view of event cards, with a search bar at the top. The event cards are populated with data fetched from the Ticketmaster API, and contain a summary of the events with the main details. Clicking on an event card will lead the user to the event page.
 
 #### 3.2 Event page
 
@@ -41,85 +34,109 @@ The event page opens up as a full page height card that contains more info from 
 
 ####  3.3 Charger view
 
-Similar to the event view, this screen shows a list of card elements populated with data from the Open Charge Map API. On this screen the user can see the chargers that are nearest to the chosen events location with all relevant information about the charger.
+Similar to the landing page, this screen shows a list of card elements populated with data from the Open Charge Map API. On this screen the user can see the chargers that are nearest to the chosen events location with all relevant information about the charger. There is also a map on the right, visualising the charger locations in relation to the event location.
 
 ## 4\. Structure of the program
 
-The program follows the Model-View-Controller architectural pattern. Since our application consists of multiple views and two main types of data (Event and Charger), the model, view and controller are presented as packages that contain multiple classes.
+The main components of the program are the controller, service, entity, repository, dto, view and utils packages, most of which contain several classes. The program is built on the Java based web application framework Springboot.
 
-The model contains the Charger and Event objects. The private parameters of these are updated via public setters and instances of both can be created and removed where needed.
+Controller: reacts to different web search paths by calling related services
 
-The controller is responsible for the handlers. These take in a raw JSON response from the respective API endpoints, parse the relevant fields from the JSON and update the public setter methods of our Charger or Event objects.
+- EventController: handles event-related paths
+- ChargerController: handles charger-related paths
 
-The application consists of multiple views, which are all located under the view package. This also contains the UI component classes defined for card components, the searchbar and the sidebar.
+Service: performs operations required for events and chargers in back-end
 
-The program can be divided into 4 components, that can be further divided into classes as follows:
+- EventService: performs actions regarding events in the repository, such as saving, retrieving and deleting. Uses EventDataHandler.
+- EventDataHandler: creates Event-object based off JSON received from Ticketmaster’s API
+- ChargerService: performs actions regarding chargers in the repository, such as saving, retrieving and deleting. Uses ChargerDataHandler.
+- ChargerDataHandler: creates Charger-object based off JSON received from OpenChargeMap’s API
 
-* Data fetching: Retrieves data based on given API and parameters.
-    * Params Class: parses given search parameters into string suitable for FetchData
-    * FetchData Class: makes API call based on given API and parameters, returns raw JSON data
+Entity: models the needed data objects
 
-* Events: Receives fetched event data, handles, stores and passes it to UI
-    * Class HandleEventData: parses fetched data, creates related Event objects.
-    * Class Event: stores all relevant event data and passes it to UI when asked.
+- Event: object with all required event data
+- Charger: object with all required charger data. Contains list of Connection-objects.
+- Connection: object with all required connection data
 
-* Chargers: Receives fetched charger data, handles, stores and passes it to UI
-    * Class HandleChargerData: parses fetched data, creates related Charger objects.
-    * Class Charger: stores all relevant charger data and passes it to UI when asked. Contains one or more Connection objects.
-    * Class Connection: holds data relating to charger connection, as one charger can have several connections.
+Repository: the database storing events and chargers
 
-* UI: Allows the user to make searches, displays resulting data objects and visualizes locations on a map.
-    * JavaFX.
-    * Gluon maps: Most likely candidate for map rendering and usage.
+- EventRepository: stores all events
+- FavoriteEventRepository: stores user’s favorite events
+- ChargerRepository: stores all chargers
 
-## 5\. Interfaces and information flow
+DTO: models data-transfer-objects
 
-Events  
-The Event class consists of private string and float attributes, as well as public setters and getters for those attributes.
+- ChargerDTO: represents Charger-object, used for passing charger data between back- and front-end.
+- ConnectionDTO: represents Connection-object, carried by the ChargerDTO
+- EventDTO: represents Event-object, used for passing event data between back- and front-end.
 
-The EventHandler class parses the raw JSON output from the TicketMaster api, creates Event objects, stores them in a list attribute and populates all of the private fields of an event via the setter methods. The api provides a lot of information about events, but only a few of the most relevant pieces of information were chosen.
+Utils: collection of helper classes
 
-Chargers  
-The Charger class has all private attributes, and public setters and getters for these attributes. One of the Charger attributes is a list of Connection objects that also have private attributes but public getters for these attributes.
+- ApiClient: Used to fetch external data from TicketMaster and OpenChargeMap
+- EventApiClient: Used to fetch internal event data, handles requests to the application’s internal endpoints for interacting with the event repository.
+- ChargerApiClient: Used to fetch internal charger data, handles requests to the application’s internal endpoints for interacting with the charger repository.
+- ChargerReferenceData: provides charger attributes (such as connection type, usage type) in string format based on attribute IDs
+- ChargerMapper: creates ChargerDTO based off Charger-object
+- EventMapper: creates EventDTO based off Event-object
+- CoordinateValidator: Checks whether a given coordinate is valid
 
-The Handler class calls the constructors for the Charger and Connection classes, and sets the attributes according to the data provided by the FetchData class. The Connection attributes are set directly through the Connection constructor, and the Charger attributes are set using the Charger setter methods. The created Charger objects are returned as a list at the end of the parseChargerData function.
+View: renders user interface
 
-Frontend  
-The frontend of our application uses Javafx. Once the application is launched, the first window that opens is the MainView. Each of the views use a BorderPane for the root layout, which allows for easy separation between the left, right and center of the screen. The UI has been broken into components, which are their own classes, such as the sidebar, searchbar and event cards. These components consist of stylized VBoxes and can easily be added to any section within the BorderPane.
-
-The MainView is responsible for calling the FetchData class for the event information from TicketMaster. The response from the Eventhandler’s parse method is stored as a list, from which EventCard components will be created for each returned event.
-
-Clicking on an event opens up the EventView. This view displays the detailed information about an event and includes more fields than the MainView. The idea is that from here, the user could navigate to the ChargerView based on the latitude and longitude parameters of an event.
-
-Switching between views is currently handled in a Presenter class, which controls which stage object to show. This made initial development easy, since views could be worked on separately without paying attention to shared components. In the future, to make switching of the views faster and more user friendly, the approach could be adjusted to only render the necessary components.
+- Uses JavaFX for UI components
+- Gluon Maps for displaying events and chargers on a map
+- Components: UI components such as cards and search bar
+- MainView: displays landing page
+- EventView: displays the page for one event
+- ChargerView: displays the page for chargers close to chosen event
+- Presenter: switches from one page to another
 
 Class diagram
-
 ![Class Diagram](images/class_diagram.png)
 Figure 1: Class diagram
 
-Sequence diagram
 
+## 5\. Interfaces and information flow
+
+Controller & service  
+In the controller and service layers there is hierarchy of the controller, service and handler classes, where the handler class works for the service class, and the service class works for the controller. These are implemented separately for events and chargers, but follow the same logic. The service class provides methods for fetching data and editing the state of the database, relying on the ApiClient to fetch data from external APIs. The raw data received from the external APIs is passed to the handler class to be appropriately modified. The methods provided by the service class are used by the controller class, which simply calls service methods according to the HTTP requests it receives.
+
+Entity & DTO  
+The entity and dto packages provide the models for the data to be stored and transferred. They have private attributes, with public setters (for entities) and getters (for both entities and DTOs). In the back-end they are mostly passed around as containers for information, but their content is utilized in the view when we want to display the acquired data.
+
+Repository  
+The repositories act as a way to save and access the event, charger and favoriteEvent objects. The database in question is H2, an SQL-based java database that is maintained during application runtime. Springboot automates most of the repositories functionalities, although queries by id and title are created and utilized manually.
+
+Utils  
+The classes in the utils package provide services that are needed, but not central to the other classes. The ApiClient fetches data from an external API, which allows the service layer to get the requested data from Ticketmaster and OpenChargeMap.
+
+The EventApiClient and ChargerApiClient send HTTP requests to the application’s internal API, which is handled by the controller. These internal api clients provide the connection from the front-end to back-end.
+
+The ChargerReferenceData provides conversion between the attribute IDs received from the external API and the names and explanations of these attributes. It is used by the ChargerDataHandler as an alternative to the handler doing all conversions by itself.
+
+The mapper classes perform conversions from entities to DTOs, which is used by the service layer.
+
+The coordinate validator is used by the charger view that verifies that the location reported by the event or charger is considered "legal". This means that obviously wrongly reported coordinates are handled gracefully.
+
+View  
+The view component renders the user interface, and reacts to user events by calling the EventApiClient and ChargerApiClient. These deliver an HTTP request to the back-end, and deliver the resulting data back to the front-end, resulting in an update of the program view. The view communicates with the back-end only through these HTTP requests.
+
+Sequence diagram  
 ![Sequence Diagram](images/sequence_diagram.png)
 Figure 2: Sequence diagram
 
-## 6\. Reasoning behind the design
+## 6\. Design decisions
 
-We are using the ModelViewController framework to separate different parts of functionality. We also try to separate classes into easy to understand and functional pieces for easy integration and testing.
+Originally the program design consisted of four main parts: the data fetching, the events, the chargers and the user interface. We attempted to fit these into a simple Model-View-Controller architecture, resulting in a controller with many different responsibilities. Based on the midterm submission feedback, we changed the architecture and added several new layers to reduce the responsibilities of the controller and better separate the different tasks into different parts of the program. We tried to follow SOLID principles while doing this, especially we tried to follow the single responsibility principle and Liskov Substitution principle throughout the project.
 
-The fetching of data, handling of events, handling of chargers and UI felt like the clearest separate parts of the program. Even though the event- and charger handler classes only have one function, we decided to separate them from the events and chargers to keep the blocks as small as possible, as the parsing of JSON data did not seem like a relevant part of the objects themselves. While implementing the Charger class we decided to also make the charger connections into objects of their own, as it seemed like the simplest way to save several types of connections to one charger object.
+The service layer took over several tasks from the controller, and the repository was added with the intent of having a database instead of storing our data in the program memory. The data objects are stored in the repository, and we introduced DTOs to transfer that data to the frontend. In our current program the DTOs are identical to the entities they represent, but separating the storage data and the transfer data into different objects allows for easier changes and expansion of the program in the possible future.
+
+In the first iteration (before the midterm submission) we split the work into an event part and a charger part, and worked on these in pairs. As the second iteration introduced several new programming concepts, we each took one new layer as our responsibility. The frontend was developed as a group effort, and at the end we split our focus on finalizing the program code, unit testing and documentation.
 
 ## 7\. Self-evaluation
 
-We spent around two weeks just planning the design of the application, focusing mostly on the backend part of the program: fetching and handling of data. The plan has provided great help in the implementation, as we have been able to focus mostly on just writing the code, and we have stuck quite well to the original design.
+We spent the first two weeks of the project planning the design of the application, focusing mainly on the fetching and handling of data. The plan provided great help in the beginning of the implementation, as we were able to focus on just writing the code. During the implementation we did notice some parts that needed to be adjusted, mainly regarding the event and charger attributes we could construct from the API data. The biggest problem in our design process before the midterm submission was a slight lack in planning the frontend, which was mostly due to our inexperience with Java programming.
 
-During the implementation process we did notice some small parts of the plan weren’t ideal, and made changes to these parts. Changes were made mainly to the Charger attributes, as closer inspection of the data returned by the API revealed some fields were inconsistent, and that one charger location can have several chargers listed.
-
-The biggest problem in our implementation process has been our lack of planning the frontend/UI. Because of this there was some uncertainty in how the handlers should store/pass the data to the frontend, and it is possible that we will need to make some changes to the backend to fulfil the needs of the frontend. This was mostly due to Java being a new programming language for our group and no-one in the team having prior experience with Javafx.
-
-Regarding Events, we realized that the ticketmaster API lacks a consistent field for a detailed event description. We decided to pull the info field, which is mostly meant for explaining venue details, instead.
-
-Our Figma prototype proved to be a good reference while developing the UI with Javafx. We tried to keep the initial design simple enough, so that we wouldn’t run into issues during development. We managed to get the base layout and card components quite close to the original prototype.
+Following the midterm feedback, the intended structure of our program changed drastically, shifting our focus from design to learning new programming concepts. The previously implemented parts proved useful in the new version as well, but the new layers were implemented mainly based on the example provided by our TA and online tutorials, as these concepts were new to us and thus difficult to plan ourselves. Our main takeaway from this project is that a smooth design process requires a thorough understanding of the expectations for the program and the structures and frameworks to be used.
 
 ## 8\. Use of AI
 
@@ -128,8 +145,13 @@ We have planned and implemented the program ourselves, using AI only to assist i
 - Learning use of JSONObjects and JSONArrays, as Java is a new programming language to us
 - Asking about the best coding style regarding private/public class attributes
 - Troubleshooting a problem with calling the Open Charge Map API. Instead of data it returned “{"status":"error","description":"API requests by robots are temporarily disabled."}”. The fix was adding a User-Agent header.
-- Generating the map with over 200 countries and their IDs
 - Clarifying what are considered program components and modules
 - Some help with parsing the ticketmaster API data for HandleEventData. It was primarily used with parsing json objects and arrays.
 - Fixing package imports and dependencies while rebasing MRs.
 - Figuring out what styling parameters are available in Javafx. Javafx doesn’t really have documentation for paddings, borders and backgrounds.
+- Understanding the use of DTOs and how to perform the mapping
+- Helping with syntax while implementing endpoint mappings in controllers.
+- Helping to understand how to use mappoints.
+- How to round map corners
+- Helping to fix errors when the app did not compile.
+- Creating mock event data
