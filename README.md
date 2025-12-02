@@ -65,10 +65,14 @@ export OPEN_CHARGE_MAP_KEY=yyyyyyyy
 
 1. Make sure that you have the environment variables set up for the api keys
 2. Navigate to the EventPower folder
-3. Run the application with:
+3. Install dependencies with 
+```bash
+mvn clean install
+```
+4. Run the application with:
 
 ```bash
-mvn clean javafx:run
+mvn javafx:run
 ```
 
 # Tested platforms
