@@ -168,7 +168,6 @@ public class ChargerServiceImpl implements ChargerService {
         charger.setAddress(dto.getAddress());
         charger.setTown(dto.getTown());
         charger.setPostcode(dto.getPostcode());
-        charger.setCountry(dto.getCountry());
         charger.setUsageType(dto.getUsageType());
         charger.setUsageCost(dto.getUsageCost());
         List<Connection> connections = dto.getConnections().stream()
@@ -192,7 +191,6 @@ public class ChargerServiceImpl implements ChargerService {
             entity.getAddress(),
             entity.getTown(),
             entity.getPostcode(),
-            entity.getCountry(),
             entity.getUsageType(),
             entity.getUsageCost(),
             connectionDTOs,
