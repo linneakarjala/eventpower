@@ -2,7 +2,6 @@ package com.eventpower;
 
 import com.eventpower.entity.Event;
 import com.eventpower.service.implementation.EventDataHandler;
-import com.eventpower.service.implementation.HandleEventData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
