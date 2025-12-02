@@ -18,7 +18,7 @@ This program combines event data from Ticketmaster’s API with data from the Op
 * IDE / Editor: **IntelliJ Idea / VSCode**
 * Version Control: **Gitlab**
 * API platform: **Postman**
-* Data fetching library: **Apache HttpClient**
+* Data fetching library: **Springboot RestTemplate**
 
 ## 3\. Main UI components
 
