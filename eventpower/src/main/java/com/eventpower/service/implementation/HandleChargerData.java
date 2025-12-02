@@ -8,7 +8,7 @@ import org.json.JSONObject;
 
 import com.eventpower.entity.Charger;
 import com.eventpower.entity.Connection;
-import com.eventpower.utils.IdMap;
+import com.eventpower.utils.ChargerReferenceData;
 
 public class HandleChargerData {
 
@@ -46,7 +46,7 @@ public class HandleChargerData {
                 }
 
                 // Set usage type based on given usageType ID
-                charger.setUsageType(IdMap.getUsageType(obj.optInt("UsageTypeID", 0)));
+                charger.setUsageType(ChargerReferenceData.getUsageType(obj.optInt("UsageTypeID", 0)));
                 charger.setUsageCost(obj.optString("UsageCost", "Unknown"));
 
 
@@ -70,9 +70,9 @@ public class HandleChargerData {
                         // create new Connection object
                         Connection c = new Connection(
                                 // Get connection type based on given ID
-                                IdMap.getConnectionType(conn.optInt("ConnectionTypeID", 0)),
+                                ChargerReferenceData.getConnectionType(conn.optInt("ConnectionTypeID", 0)),
                                 // Get level description based on given ID
-                                IdMap.getLevel(conn.optInt("LevelID", 0)),
+                                ChargerReferenceData.getLevel(conn.optInt("LevelID", 0)),
                                 (float) conn.optDouble("PowerKW", 0.0),
                                 conn.optString("Quantity", "null")
                         );
