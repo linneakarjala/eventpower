@@ -26,6 +26,8 @@ public class EventServiceImpl implements EventService {
     private final FavoriteEventRepository favoriteEventRepository;
     private final ApiClient apiClient;
     private final HandleEventData eventDataHandler;
+    private final EventMapper eventMapper;
+    private final EventEntityMapper eventEntityMapper;
 
     @Value("${ticketmaster.api.key:}")
     private String apiKey;
@@ -36,13 +38,15 @@ public class EventServiceImpl implements EventService {
         this.favoriteEventRepository = favoriteEventRepository;
         this.apiClient = apiClient;
         this.eventDataHandler = new HandleEventData();
+        this.eventMapper = new EventMapper();
+        this.eventEntityMapper = new EventEntityMapper();
     }
 
     @Override
     public List<EventDTO> getAllEvents() {
         List<Event> events = (List<Event>) eventRepository.findAll();
         return events.stream()
-                .map(this::convertToDTO)
+                .map(eventMapper)
                 .collect(Collectors.toList());
     }
 
@@ -50,22 +54,21 @@ public class EventServiceImpl implements EventService {
     public List<EventDTO> getFavoriteEvents() {
         List<Event> events = favoriteEventRepository.findByIsFavoriteTrue();
         return events.stream()
-                .map(this::convertToDTO)
+                .map(eventMapper)
                 .collect(Collectors.toList());
     }
 
     @Override
     public Optional<EventDTO> getEventById(Long id) {
         return eventRepository.findById(id)
-                .map(this::convertToDTO);
+                .map(eventMapper);
     }
 
     @Override
     public EventDTO saveEvent(EventDTO eventDTO) {
-        EventEntityMapper eventEntityMapper = new EventEntityMapper();
         Event event = eventEntityMapper.apply(eventDTO);
-        Event savedEvent = eventRepository.save(event);
-        return convertToDTO(savedEvent);
+        eventRepository.save(event);
+        return eventDTO;
     }
 
     @Override
@@ -75,7 +78,7 @@ public class EventServiceImpl implements EventService {
             Event event = eventOpt.get();
             event.setFavorite(!event.getIsFavorite());
             Event saved = favoriteEventRepository.save(event);
-            return Optional.of(convertToDTO(saved));
+            return Optional.of(eventMapper.apply(saved));
         }
         return Optional.empty();
     }
@@ -110,7 +113,7 @@ public class EventServiceImpl implements EventService {
 
         // Convert to DTOs and return
         return savedEvents.stream()
-                .map(this::convertToDTO)
+                .map(eventMapper)
                 .collect(Collectors.toList());
     }
 
@@ -169,48 +172,8 @@ public class EventServiceImpl implements EventService {
 
         // Convert to DTOs and return
         return savedEvents.stream()
-                .map(this::convertToDTO)
+                .map(eventMapper)
                 .collect(Collectors.toList());
     }
 
-
-    // Convert EventDTO to Event entity
-    private EventDTO convertToDTO(Event entity) {
-        return new EventDTO(
-                entity.getId(),
-                entity.getName(),
-                entity.getIsFavorite(),
-                entity.getTime(),
-                entity.getCountry(),
-                entity.getCity(),
-                entity.getSegment(),
-                entity.getGenre(),
-                entity.getPriceRange(),
-                entity.getDescription(),
-                entity.getEventURL(),
-                entity.getExternalLinks(),
-                entity.getLatitude(),
-                entity.getLongitude(),
-                entity.getImage()
-        );
-    }
-
-    // Convert Event entity to EventDTO
-    private Event convertToEntity(EventDTO dto) {
-        Event event = new Event(dto.getName());
-        event.setFavorite(dto.getIsFavorite() != null ? dto.getIsFavorite() : false);
-        event.setTime(dto.getTime());
-        event.setCountry(dto.getCountry());
-        event.setCity(dto.getCity());
-        event.setSegment(dto.getSegment());
-        event.setGenre(dto.getGenre());
-        event.setPriceRange(dto.getPriceRange());
-        event.setDescription(dto.getDescription());
-        event.setEventUrl(dto.getEventURL());
-        event.setExternalLinks(dto.getExternalLinks());
-        event.setLatitude(dto.getLatitude());
-        event.setLongitude(dto.getLongitude());
-        event.setImage(dto.getImage());
-        return event;
-    }
 }
