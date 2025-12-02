@@ -76,11 +76,6 @@ public class HandleChargerData {
         return chargerList;
     }
 
-    // save chargers to the class variable
-    public void saveChargers(List<Charger> chargers) {
-        savedChargers = chargers;
-    }
-
 }
 
 
