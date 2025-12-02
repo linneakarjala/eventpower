@@ -16,7 +16,6 @@ public class Charger {
     private String address;
     private String town;
     private String postcode;
-    private String country;
 
     private String usageType;
     private String usageCost;
@@ -37,7 +36,6 @@ public class Charger {
     public void setAddress(String address) {this.address = address;}
     public void setTown(String town) {this.town = town;}
     public void setPostcode(String postcode) {this.postcode = postcode;}
-    public void setCountry(String country) {this.country = country;}
     public void setUsageType(String usageType) {this.usageType = usageType;}
     public void setUsageCost(String usageCost) {this.usageCost = usageCost;}
 
@@ -60,7 +58,6 @@ public class Charger {
     public String getAddress() {return address;}
     public String getTown() {return town;}
     public String getPostcode() {return postcode;}
-    public String getCountry() {return country;}
     public String getUsageType() {return usageType;}
     public String getUsageCost() {return usageCost;}
     public List<Connection> getConnections() {return connections;}

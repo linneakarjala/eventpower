@@ -9,7 +9,6 @@ public class ChargerDTO {
     private String address;
     private String town;
     private String postcode;
-    private String country;
 
     private String usageType;
     private String usageCost;
@@ -28,7 +27,6 @@ public class ChargerDTO {
         String address,
         String town,
         String postcode,
-        String country,
         String usageType,
         String usageCost,
         List<ConnectionDTO> connections,
@@ -40,7 +38,6 @@ public class ChargerDTO {
         this.address = address;
         this.town = town;
         this.postcode = postcode;
-        this.country = country;
         this.usageType = usageType;
         this.usageCost = usageCost;
         this.connections = connections;
@@ -53,7 +50,6 @@ public class ChargerDTO {
     public String getAddress() {return address;}
     public String getTown() {return town;}
     public String getPostcode() {return postcode;}
-    public String getCountry() {return country;}
     public String getUsageType() {return usageType;}
     public String getUsageCost() {return usageCost;}
     public List<ConnectionDTO> getConnections() {return connections;}

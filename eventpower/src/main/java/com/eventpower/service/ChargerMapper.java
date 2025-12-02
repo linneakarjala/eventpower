@@ -14,7 +14,6 @@ public class ChargerMapper implements Function<Charger, ChargerDTO> {
             charger.getAddress(),
             charger.getTown(),
             charger.getPostcode(),
-            charger.getCountry(),
             charger.getUsageType(),
             charger.getUsageCost(),
             charger.getConnections().stream().map(connectionMapper).toList(),
