@@ -2,7 +2,7 @@ package com.eventpower.utils;
 
 import java.util.HashMap;
 
-public class IdMap {
+public class ChargerReferenceData {
 
     private static final HashMap<Integer, String> usageTypeMap = new HashMap<>();
     private static final HashMap<Integer, String> connectionTypeMap = new HashMap<>();
