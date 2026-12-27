@@ -1,81 +1,21 @@
-# COMP.SE.110 — Group assignment repository
-
 # EventPower
 
-This is a Java application for locating the nearest electric car chargers for an event.
+This is an application for locating the nearest electric car chargers for an event. The program was implemented as a group project for the
+**COMP.SE.110 Software Design** course at Tampere University in 2025. 
 
-# Used Apis
-- TicketMaster
-- OpenChargeMap
+**My contributions:** My main responsibilities in the project were implementing the charger logic together with another team member, as well
+as incorporating Data Transfer Objects and participating in the overall program design.
 
-# API keys
-API keys are stored as environment variables. These will need to be exported in order for the program to run. 
-Follow these instructions for your operating system
+## Overview  
+The application combines event data from Ticketmaster with car charger data from Open Charge Map. The user can search for events, click on an
+event to find more information about it and further click to see close chargers listed and shown on a map. Running the program requires API keys
+for Ticketmaster and Open Charge Map, but example screenshots of the application can be seen below.
+### Event search  
+![event search view](program-screenshots/event-search-view.png)  
+### Event information
+![event search view](program-screenshots/event-view.png)  
+### Chargers view  
+![event search view](program-screenshots/charger-view.png)  
 
-## Windows
-
-1. Open resources/application.properties
-2. Replace the following variables with the api keys
-  
-```bash
-ticketmaster.api.key=${TICKET_MASTER_API_KEY}
-openchargemap.api.key=${OPEN_CHARGE_MAP_KEY}
-```
-
-Example
-```bash
-ticketmaster.api.key=xxxxxxxxx
-openchargemap.api.key=yyyyyyyy
-```
-
-## Linux
-
-1. Open up a terminal window from your ide
-2. Run the following commands
-
-```bash
-export TICKET_MASTER_API_KEY=
-export OPEN_CHARGE_MAP_KEY=
-```
-
-Example
-```bash
-export TICKET_MASTER_API_KEY=xxxxxxxxx
-export OPEN_CHARGE_MAP_KEY=yyyyyyyy
-```
-
-## Mac
-
-1. Open up a terminal window from your ide
-2. Run the following commands
-
-```bash
-export TICKET_MASTER_API_KEY=
-export OPEN_CHARGE_MAP_KEY=
-```
-
-Example
-```bash
-export TICKET_MASTER_API_KEY=xxxxxxxxx
-export OPEN_CHARGE_MAP_KEY=yyyyyyyy
-```
-
-
-# Running the application
-
-1. Make sure that you have the environment variables set up for the api keys
-2. Navigate to the EventPower folder
-3. Install dependencies with 
-```bash
-mvn clean install
-```
-4. Run the application with:
-
-```bash
-mvn javafx:run
-```
-
-# Tested platforms
-
-The application has been tested in Windows 11 and Omarchy Linux 3.1 operating systems with Java 25 installed.
-
+## Technologies used  
+The application is built using the Spring Boot framework and the JavaFX toolkit.
